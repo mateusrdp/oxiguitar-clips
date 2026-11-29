@@ -1,11 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Mateus Rocha de Paula and the OxiGuitar contributors
 
-//! What a rest keeps: the plugin's own data on its beat (interface 1.8),
-//! a JSON object, which OxiGuitar saves beside the score in its `.oxg`
-//! file. The clip's length is kept with it, so the page can be engraved
-//! without opening the file, and its offset: how much later (or, below
-//! zero, earlier) than its rest it starts.
+//! What a rest keeps: the plugin's own data on its beat, a JSON object, which
+//! OxiGuitar saves beside the score in its `.oxg` file. The clip's length is
+//! kept with it, so the page can be engraved without opening the file, and its
+//! offset: how much later (or, below zero, earlier) than its rest it starts.
 
 use std::path::{Path, PathBuf};
 

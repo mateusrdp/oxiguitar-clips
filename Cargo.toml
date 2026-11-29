@@ -20,12 +20,10 @@ crate-type = ["lib"]
 oxp = []
 
 [dependencies]
-# The SDK, from OxiGuitar's repository at the commit of interface 1.13
-# (mateusrdp/oxiguitar#321: drawings that run on in time, effects off the
-# chord voice, the score's file), until a release tags it. Nothing of
-# OxiGuitar's is on crates.io.
-# Now at v0.24.0 (plugin interface 2.0, mateusrdp/oxiguitar#346).
-oxiguitar-plugin = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.24.0" }
+# The SDK, from OxiGuitar's repository; nothing of OxiGuitar's is on
+# crates.io. Now at a commit of mateusrdp/oxiguitar#358 (plugin interface 3.0) until
+# OxiGuitar 0.25.0 tags it.
+oxiguitar-plugin = { git = "https://github.com/mateusrdp/oxiguitar", rev = "c4ad46ab5e82e9b9dc68240e9508b6faeea29699" }
 # Reading the files oxiguitar-export writes: WAV, FLAC and MP3 through
 # Symphonia (MPL-2.0), Opus through opus-pure (BSD-3-Clause), the pure-Rust
 # Opus codec the export plugin writes with.
@@ -49,8 +47,8 @@ rusty_flac = "0.5.1"
 rusty_mp3 = "1.0.6"
 # The contract suite and the real-time checks (tests/contract.rs) run the
 # built .oxp file through OxiGuitar's own plugin host.
-oxiguitar-plugin-test = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.24.0" }
-oxiguitar-host = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.24.0" }
+oxiguitar-plugin-test = { git = "https://github.com/mateusrdp/oxiguitar", rev = "c4ad46ab5e82e9b9dc68240e9508b6faeea29699" }
+oxiguitar-host = { git = "https://github.com/mateusrdp/oxiguitar", rev = "c4ad46ab5e82e9b9dc68240e9508b6faeea29699" }
 
 # Plugins deny `unsafe` rather than forbid it: `export_plugin!` allows it on
 # the two attributes it generates, and nowhere else.

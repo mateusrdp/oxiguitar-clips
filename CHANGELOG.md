@@ -4,6 +4,10 @@ All notable changes to the audio clips plugin. The format follows [Keep a Change
 
 ## [Unreleased]
 
+### Changed
+
+- **Plugin interface 3.0** (mateusrdp/oxiguitar#358): the manifest asks for `"3.0"` and the SDK is at the commit of that pull request until OxiGuitar 0.25.0 tags it. Interface 3.0 keeps one version of every message and nothing for older plugins. A clip is the plugin's entry in the beat's `plugins`, where the score version 2 had an extension, and the effect reads the beats with clips from `prepare.beats`. It needs OxiGuitar 0.25 or later, which no longer loads plugins built for interface 2.
+
 ## [0.4.0] - 2026-11-29
 
 ### Changed

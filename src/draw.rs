@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Mateus Rocha de Paula and the OxiGuitar contributors
 
-//! The clip on the page (interface 1.13): at its rest, a small speaker and
-//! the file's name, then a line for as long as the clip lasts, which
-//! OxiGuitar draws across beats, bars and systems to the point where the
-//! clip ends, with the score's tempo changes. Its hook marks the end. A
-//! clip with an offset sounds from its rest plus the offset: the line
-//! still starts at the rest and ends where the sound does.
+//! The clip on the page: at its rest, a small speaker and the file's name,
+//! then a line for as long as the clip lasts, which OxiGuitar draws across
+//! beats, bars and systems to the point where the clip ends, with the score's
+//! tempo changes. Its hook marks the end. A clip with an offset sounds from
+//! its rest plus the offset: the line still starts at the rest and ends where
+//! the sound does.
 //!
 //! What can't play as it looks is laid in the warning red: a clip that
 //! runs into the next clip of its track, or past a jump in the playing
@@ -14,7 +14,6 @@
 //! the clip plays on. Both still play; the red only says so.
 
 use oxiguitar_plugin::display::{Anchor, Font, Item, Paint, PathCmd, Point};
-use oxiguitar_plugin::score2::BeatExt;
 use oxiguitar_plugin::{DrawPlace, DrawTimes, Drawn, DrawnRun, PlayedBar};
 
 use crate::clip::Clip;
@@ -29,10 +28,10 @@ const NAME_MAX: usize = 24;
 /// The clip a place carries, if any.
 pub fn clip_at(place: &DrawPlace) -> Option<Clip> {
     match place {
-        DrawPlace::Beat { beat, .. } => beat.ext.iter().find_map(|e| match e {
-            BeatExt::Plugin { plugin, data } if plugin == crate::ID => Clip::from_text(data),
-            _ => None,
-        }),
+        DrawPlace::Beat { beat, .. } => beat
+            .plugins
+            .get(crate::ID)
+            .and_then(|data| Clip::from_text(data)),
         DrawPlace::Bar { .. } => None,
     }
 }
@@ -162,29 +161,16 @@ fn drawn(place: usize, clip: &Clip, played: bool, warned: bool) -> Drawn {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use oxiguitar_plugin::score::{BeatEffects, BeatKind, Duration, NoteValue};
-    use oxiguitar_plugin::score2::Beat2;
+    use oxiguitar_plugin::score::{Beat, BeatKind};
 
-    fn rest(clip: Option<&Clip>) -> Beat2 {
-        Beat2 {
+    fn rest(clip: Option<&Clip>) -> Beat {
+        Beat {
             kind: BeatKind::Rest,
-            duration: Duration {
-                value: NoteValue::Quarter,
-                dots: 0,
-                tuplets: Vec::new(),
-            },
-            notes: Vec::new(),
-            grace: None,
-            effects: BeatEffects::default(),
-            chord: None,
-            text: String::new(),
-            ext: clip
-                .map(|c| BeatExt::Plugin {
-                    plugin: crate::ID.into(),
-                    data: c.to_text(),
-                })
+            plugins: clip
+                .map(|c| (crate::ID.to_owned(), c.to_text()))
                 .into_iter()
                 .collect(),
+            ..Beat::default()
         }
     }
 
