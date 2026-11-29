@@ -4,6 +4,12 @@ All notable changes to the audio clips plugin. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-11-29
+
+### Changed
+
+- **Dependencies**: `timestretch` 0.17.0, `rusty_flac` 0.5.2, `rusty_mp3` 1.2.2 and `opus-pure` 0.2.5, used exactly as published, and newer versions of the actions that build the documentation site (`checkout`, `upload-pages-artifact`, `deploy-pages`). Nothing changes in how clips behave.
+
 ## [0.5.0] - 2026-11-29
 
 ### Changed
