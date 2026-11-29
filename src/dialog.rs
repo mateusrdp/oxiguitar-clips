@@ -1,10 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Mateus Rocha de Paula and the OxiGuitar contributors
 
-//! The palette's Audio Clip tool and the window it opens (`ui/clips.slint`,
-//! plugin interface 1.16: palette tools and their windows are a plugin's
-//! own). The tool, or a click on
-//! a clip on the page, opens the dialog for the rest at the caret: choose
+//! The palette's Audio Clip tool and the window it opens (`ui/clips.slint`:
+//! palette tools and their windows are a plugin's own). The tool, or a
+//! click on a clip on the page, opens the dialog for the rest at the caret: choose
 //! a file (in the system's file dialog, the plugin's own), keep its path
 //! relative to the score or absolute, start it a little later or earlier
 //! than its rest (its offset), or remove the clip. OK writes it on
@@ -13,10 +12,9 @@
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
-use oxiguitar_plugin::score::BeatKind;
-use oxiguitar_plugin::score2::{Beat2, BeatExt, Score2};
+use oxiguitar_plugin::score::{Beat, BeatKind, Score};
 use oxiguitar_plugin::serde_json::Value;
-use oxiguitar_plugin::{Error, Host, Selection2, Tool, Value as View};
+use oxiguitar_plugin::{Error, Host, Selection, Tool, Value as View};
 
 use crate::clip::{Clip, OFFSET_MAX};
 use crate::decode;
@@ -61,7 +59,7 @@ impl Shared {
 }
 
 /// The beat at `place`.
-fn beat_at(score: &Score2, [t, s, bar, v, b]: Place) -> Option<&Beat2> {
+fn beat_at(score: &Score, [t, s, bar, v, b]: Place) -> Option<&Beat> {
     score
         .tracks
         .get(t)?
@@ -75,7 +73,7 @@ fn beat_at(score: &Score2, [t, s, bar, v, b]: Place) -> Option<&Beat2> {
         .get(b)
 }
 
-fn beat_at_mut(score: &mut Score2, [t, s, bar, v, b]: Place) -> Option<&mut Beat2> {
+fn beat_at_mut(score: &mut Score, [t, s, bar, v, b]: Place) -> Option<&mut Beat> {
     score
         .tracks
         .get_mut(t)?
@@ -90,30 +88,29 @@ fn beat_at_mut(score: &mut Score2, [t, s, bar, v, b]: Place) -> Option<&mut Beat
 }
 
 /// The clip a beat has.
-pub fn clip_of(beat: &Beat2) -> Option<Clip> {
-    beat.ext.iter().find_map(|e| match e {
-        BeatExt::Plugin { plugin, data } if plugin == crate::ID => Clip::from_text(data),
-        _ => None,
-    })
+pub fn clip_of(beat: &Beat) -> Option<Clip> {
+    beat.plugins
+        .get(crate::ID)
+        .and_then(|data| Clip::from_text(data))
 }
 
 /// Gives a beat a clip, or none; whatever else it has stays.
-pub fn set_clip(beat: &mut Beat2, clip: Option<&Clip>) {
-    beat.ext
-        .retain(|e| !matches!(e, BeatExt::Plugin { plugin, .. } if plugin == crate::ID));
-    if let Some(c) = clip {
-        beat.ext.push(BeatExt::Plugin {
-            plugin: crate::ID.into(),
-            data: c.to_text(),
-        });
+pub fn set_clip(beat: &mut Beat, clip: Option<&Clip>) {
+    match clip {
+        Some(c) => {
+            beat.plugins.insert(crate::ID.into(), c.to_text());
+        }
+        None => {
+            beat.plugins.remove(crate::ID);
+        }
     }
 }
 
 /// The beat a selection starts at: the caret's, or the first selected.
-fn first_place(score: &Score2, selection: &Selection2) -> Option<Place> {
+fn first_place(score: &Score, selection: &Selection) -> Option<Place> {
     let i = |v: u32| v as usize;
     match *selection {
-        Selection2::Caret {
+        Selection::Caret {
             track,
             staff,
             voice,
@@ -121,14 +118,14 @@ fn first_place(score: &Score2, selection: &Selection2) -> Option<Place> {
             beat,
             ..
         } => Some([i(track), i(staff), i(bar), i(voice), i(beat)]),
-        Selection2::Beats {
+        Selection::Beats {
             track,
             staff,
             voice,
             from,
             ..
         } => Some([i(track), i(staff), i(from.bar), i(voice), i(from.beat)]),
-        Selection2::Bars {
+        Selection::Bars {
             first_track,
             first_bar,
             ..
@@ -144,7 +141,7 @@ fn first_place(score: &Score2, selection: &Selection2) -> Option<Place> {
 
 /// A clip starts on a rest: a beat that isn't a grace beat and has no
 /// notes. One already there is opened wherever it is.
-fn takes_a_clip(beat: &Beat2) -> bool {
+fn takes_a_clip(beat: &Beat) -> bool {
     beat.kind == BeatKind::Rest && beat.grace.is_none()
 }
 
@@ -171,7 +168,7 @@ fn relative_by_default(host: &Host) -> bool {
 
 /// Opens the dialog for the beat the caret is on.
 pub fn open(host: &Host, shared: &Shared) -> Result<String, Error> {
-    let Some((_, score)) = host.score2()? else {
+    let Some((_, score)) = host.score()? else {
         return Ok("No score is open.".into());
     };
     let Some(place) = host.selection()?.and_then(|s| first_place(&score, &s)) else {
@@ -215,7 +212,7 @@ pub struct ClipTool {
 }
 
 impl Tool for ClipTool {
-    fn run(&self) -> Result<String, Error> {
+    fn run(&self, _options: Option<&Value>) -> Result<String, Error> {
         open(&self.host, &self.shared)
     }
 }
@@ -409,7 +406,7 @@ impl Dialog {
                 "The score isn't saved yet: the clip's path is kept absolute. Save the score, then choose the path again to keep it relative.",
             );
         }
-        let Some((revision, mut score)) = self.host.score2()? else {
+        let Some((revision, mut score)) = self.host.score()? else {
             return Ok(());
         };
         let Some(beat) = beat_at_mut(&mut score, e.place) else {
@@ -465,33 +462,19 @@ impl Dialog {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use oxiguitar_plugin::score::{BeatEffects, Duration, NoteValue};
-    use oxiguitar_plugin::score2::{Bar2, Staff2, Track2, Voice2};
+    use oxiguitar_plugin::score::{Bar, Staff, Track, Voice};
 
-    fn beat(kind: BeatKind) -> Beat2 {
-        Beat2 {
+    fn beat(kind: BeatKind) -> Beat {
+        Beat {
             kind,
-            duration: Duration {
-                value: NoteValue::Quarter,
-                dots: 0,
-                tuplets: Vec::new(),
-            },
-            notes: Vec::new(),
-            grace: None,
-            effects: BeatEffects::default(),
-            chord: None,
-            text: String::new(),
-            ext: Vec::new(),
+            ..Beat::default()
         }
     }
 
     #[test]
     fn a_clip_goes_on_a_beat_and_comes_off_leaving_the_rest() {
         let mut b = beat(BeatKind::Rest);
-        b.ext.push(BeatExt::Plugin {
-            plugin: "someone.else".into(),
-            data: "{}".into(),
-        });
+        b.plugins.insert("someone.else".into(), "{}".into());
         assert!(takes_a_clip(&b) && clip_of(&b).is_none());
         let c = Clip {
             path: "a.wav".into(),
@@ -502,32 +485,31 @@ mod tests {
         set_clip(&mut b, Some(&c));
         assert_eq!(clip_of(&b), Some(c.clone()));
         set_clip(&mut b, Some(&c));
-        assert_eq!(b.ext.len(), 2, "one clip a beat");
+        assert_eq!(b.plugins.len(), 2, "one clip a beat");
         set_clip(&mut b, None);
-        assert_eq!(b.ext.len(), 1);
+        assert_eq!(b.plugins.len(), 1);
         assert!(!takes_a_clip(&beat(BeatKind::Notes)));
     }
 
     #[test]
     fn the_caret_names_its_beat() {
-        let score = Score2 {
-            tracks: vec![Track2 {
-                staves: vec![Staff2 {
-                    bars: vec![Bar2 {
+        let score = Score {
+            tracks: vec![Track {
+                staves: vec![Staff {
+                    bars: vec![Bar {
                         clef: oxiguitar_plugin::score::Clef::Treble,
-                        voices: vec![Voice2 {
+                        voices: vec![Voice {
                             beats: vec![beat(BeatKind::Notes), beat(BeatKind::Rest)],
-                            ..Voice2::default()
                         }],
-                        ext: Vec::new(),
+                        ..Bar::default()
                     }],
-                    ..Staff2::default()
+                    ..Staff::default()
                 }],
-                ..Track2::default()
+                ..Track::default()
             }],
-            ..Score2::default()
+            ..Score::default()
         };
-        let caret = Selection2::Caret {
+        let caret = Selection::Caret {
             track: 0,
             staff: 0,
             voice: 0,

@@ -1,15 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Mateus Rocha de Paula and the OxiGuitar contributors
 
-//! Playing a track's clips: an effect that follows the score (interface
-//! 1.8). OxiGuitar prepares it with the track's marked beats as they are
-//! played, repeats unrolled, each with its start in the score's seconds;
-//! the clips among them become segments of one virtual sound along the
-//! song, at the sound's rate. On the audio thread each call says where the
-//! score is and how fast it moves, and the effect adds that stretch of the
-//! virtual sound to the track's buffers, after its instrument and its other
-//! effects, before its mixer row: so the track's volume, pan, mute and solo
-//! are the clip's too.
+//! Playing a track's clips: an effect that follows the score. OxiGuitar
+//! prepares it with the track's marked beats as they are played, repeats
+//! unrolled, each with its start in the score's seconds; the clips among them
+//! become segments of one virtual sound along the song, at the sound's rate.
+//! On the audio thread each call says where the score is and how fast it
+//! moves, and the effect adds that stretch of the virtual sound to the track's
+//! buffers, after its instrument and its other effects, before its mixer row:
+//! so the track's volume, pan, mute and solo are the clip's too.
 //!
 //! At 100 % the samples are copied as they are. At another practice speed
 //! they go through a time stretch that keeps their pitch (timestretch's
