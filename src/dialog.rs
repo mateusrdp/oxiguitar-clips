@@ -500,7 +500,6 @@ mod tests {
                         clef: oxiguitar_plugin::score::Clef::Treble,
                         voices: vec![Voice {
                             beats: vec![beat(BeatKind::Notes), beat(BeatKind::Rest)],
-                            ..Voice::default()
                         }],
                         ..Bar::default()
                     }],
