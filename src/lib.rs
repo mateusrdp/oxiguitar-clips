@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Mateus Rocha de Paula and the OxiGuitar contributors
 
-//! OxiGuitar's audio clips plugin (plugin interface 1.13;
-//! mateusrdp/oxiguitar#240): an audio file on a rest, engraved from that
-//! beat for as long as it lasts and played along with the score.
+//! OxiGuitar's audio clips plugin (mateusrdp/oxiguitar#240): an audio file on
+//! a rest, engraved from that beat for as long as it lasts and played along
+//! with the score.
 //!
 //! - `dialog` is what the user sees: the palette's Audio Clip tool and the
 //!   dialog it opens, with the system's file dialog to choose the file.
@@ -23,9 +23,8 @@
 use std::path::Path;
 use std::sync::Arc;
 
-use oxiguitar_plugin::audio::{PlayedBeat, PrepareEffect};
+use oxiguitar_plugin::audio::PrepareEffect;
 use oxiguitar_plugin::display::Point;
-use oxiguitar_plugin::score2::BeatExt;
 use oxiguitar_plugin::{
     DrawPlace, DrawTimes, Drawer, Drawn, Effect, Error, Host, Level, Plugin, Processor, Tool,
     TrackView, Ui, Value as View,
@@ -136,17 +135,9 @@ impl Drawer for ClipsPlugin {
 }
 
 impl Effect for ClipsPlugin {
-    /// Without the score's beats there is nothing to play: the track
-    /// passes untouched.
+    /// Plays the clips on `prepare.beats`; without them there is nothing
+    /// to play, and the track passes untouched.
     fn prepare(&self, prepare: &PrepareEffect) -> Result<Box<dyn Processor>, Error> {
-        self.prepare_following(prepare, &[])
-    }
-
-    fn prepare_following(
-        &self,
-        prepare: &PrepareEffect,
-        beats: &[PlayedBeat],
-    ) -> Result<Box<dyn Processor>, Error> {
         let folder = self
             .host
             .score_file()
@@ -156,11 +147,13 @@ impl Effect for ClipsPlugin {
         let rate = prepare.rate;
         let mut segments = Vec::new();
         let mut unplayable: Vec<String> = Vec::new();
-        for b in beats {
-            let Some(clip) = b.ext.iter().find_map(|e| match e {
-                BeatExt::Plugin { plugin, data } if plugin == ID => clip::Clip::from_text(data),
-                _ => None,
-            }) else {
+        for b in &prepare.beats {
+            let Some(clip) = b
+                .content
+                .plugins
+                .get(ID)
+                .and_then(|d| clip::Clip::from_text(d))
+            else {
                 continue;
             };
             let sound = match clip.file(folder.as_deref()) {
@@ -220,6 +213,7 @@ mod missing_files {
     use std::sync::Mutex;
 
     use oxiguitar_plugin::api::message::{HostAnswer, HostRequest, PreparedTrack, TrackInfo};
+    use oxiguitar_plugin::audio::PlayedBeat;
     use oxiguitar_plugin::{HostServices, InstrumentClass};
 
     use super::*;
@@ -231,7 +225,7 @@ mod missing_files {
     impl HostServices for Told {
         fn request(&self, request: HostRequest<'_>) -> Result<HostAnswer<'static>, Error> {
             match request {
-                HostRequest::Notify { level, text } => {
+                HostRequest::Notify { level, text, .. } => {
                     assert!(matches!(level, Level::Warning), "{text}");
                     self.0.lock().unwrap().push(text.to_string());
                     Ok(HostAnswer::Done)
@@ -250,10 +244,10 @@ mod missing_files {
             bar: 0,
             voice: 0,
             beat: 0,
-            ext: vec![BeatExt::Plugin {
-                plugin: ID.into(),
-                data: clip.to_text(),
-            }],
+            content: Box::new(oxiguitar_plugin::score::Beat {
+                plugins: [(ID.to_owned(), clip.to_text())].into(),
+                ..Default::default()
+            }),
         }
     }
 
@@ -295,9 +289,9 @@ mod missing_files {
                 capo: 0,
                 settings: String::new(),
             },
+            beats: vec![beat(0.0, &gone), beat(1.0, &gone), beat(2.0, &unsaved)],
         };
-        let beats = [beat(0.0, &gone), beat(1.0, &gone), beat(2.0, &unsaved)];
-        let mut playing = plugin.prepare_following(&prepare, &beats).unwrap();
+        let mut playing = plugin.prepare(&prepare).unwrap();
         let said = told.0.lock().unwrap().clone();
         assert_eq!(said.len(), 1, "{said:?}");
         assert!(
@@ -349,10 +343,11 @@ mod missing_files {
                 capo: 0,
                 settings: String::new(),
             },
+            // A rest at the start, 50 ms early; one at 1 s, half a second
+            // late.
+            beats: vec![beat(0.0, &clip(-0.05)), beat(1.0, &clip(0.5))],
         };
-        // A rest at the start, 50 ms early; one at 1 s, half a second late.
-        let beats = [beat(0.0, &clip(-0.05)), beat(1.0, &clip(0.5))];
-        let mut playing = plugin.prepare_following(&prepare, &beats).unwrap();
+        let mut playing = plugin.prepare(&prepare).unwrap();
         let mut heard = Vec::new();
         let (mut left, mut right) = (vec![0.0f32; 256], vec![0.0f32; 256]);
         for call in 0..64 {
