@@ -303,14 +303,6 @@ pub fn properties(shared: &Shared) -> Vec<(String, View)> {
             "path".into(),
             View::Number(f64::from(u8::from(!e.relative))),
         ),
-        (
-            "path-note".into(),
-            text(if e.relative {
-                "Kept from the score's folder: move or share that folder with the score and its .oxg file."
-            } else {
-                "Kept as it is: the score can move, the file stays where it is."
-            }),
-        ),
         ("offset".into(), text(&offset_text(e.offset))),
         (
             "problem".into(),
@@ -593,9 +585,7 @@ mod tests {
             matches!(get(&properties(&shared), "problem"), View::String(p) if p.contains("isn't an offset"))
         );
         dialog.on("path-chosen", &[View::Number(1.0)]);
-        assert!(
-            matches!(get(&properties(&shared), "path-note"), View::String(n) if n.starts_with("Kept as it is"))
-        );
+        assert!(matches!(get(&properties(&shared), "path"), View::Number(n) if *n == 1.0));
         dialog.on("remove", &[]);
         let p = properties(&shared);
         assert_eq!(get(&p, "has-file"), &View::Bool(false));
