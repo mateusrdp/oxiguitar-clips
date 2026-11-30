@@ -4,6 +4,12 @@ All notable changes to the audio clips plugin. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-11-30
+
+### Changed
+
+- **No descriptions in the clip window** (mateusrdp/oxiguitar#353): the lines under Path and Offset and the one about how the clip plays are gone; the manual explains them.
+
 ## [0.5.1] - 2026-11-29
 
 ### Changed

@@ -18,7 +18,6 @@ export component ClipWindow inherits Window {
     in property <string> length;
     in property <[string]> paths;
     in-out property <int> path;
-    in property <string> path-note;
     in-out property <string> offset;
     // A sentence about what went wrong, empty when nothing did.
     in property <string> problem;
@@ -82,11 +81,6 @@ export component ClipWindow inherits Window {
                 selected => { root.path-chosen(self.current-index); }
             }
         }
-        Text {
-            text: root.path-note;
-            wrap: word-wrap;
-            opacity: 0.7;
-        }
         HorizontalLayout {
             spacing: 8px;
             Text {
@@ -101,19 +95,9 @@ export component ClipWindow inherits Window {
                 accepted(t) => { root.offset-edited(t); }
             }
         }
-        Text {
-            text: "Starts the clip this much after its rest, or before it with a minus: 0.25, -1.5 s, 250 ms. Press Enter to set it.";
-            wrap: word-wrap;
-            opacity: 0.7;
-        }
         if root.problem != "": Text {
             text: root.problem;
             wrap: word-wrap;
-        }
-        Text {
-            text: "It plays from this rest for as long as it lasts, through the track's volume, pan, mute and solo.";
-            wrap: word-wrap;
-            opacity: 0.7;
         }
         HorizontalLayout {
             alignment: end;
