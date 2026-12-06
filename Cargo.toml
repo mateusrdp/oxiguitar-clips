@@ -22,7 +22,7 @@ oxp = []
 [dependencies]
 # The SDK, from OxiGuitar's repository; nothing of OxiGuitar's is on
 # crates.io. Now at v0.25.0 (plugin interface 3.0, mateusrdp/oxiguitar#358).
-oxiguitar-plugin = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.25.0" }
+oxiguitar-plugin = { git = "https://github.com/mateusrdp/oxiguitar", rev = "ff9d032ad3c8feba775886045bb52ebd3fa8f3ed" }
 # Reading the files oxiguitar-export writes: WAV, FLAC and MP3 through
 # Symphonia (MPL-2.0), Opus through opus-pure (BSD-3-Clause), the pure-Rust
 # Opus codec the export plugin writes with.
@@ -46,8 +46,8 @@ rusty_flac = "0.5.1"
 rusty_mp3 = "1.0.6"
 # The contract suite and the real-time checks (tests/contract.rs) run the
 # built .oxp file through OxiGuitar's own plugin host.
-oxiguitar-plugin-test = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.25.0" }
-oxiguitar-host = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.25.0" }
+oxiguitar-plugin-test = { git = "https://github.com/mateusrdp/oxiguitar", rev = "ff9d032ad3c8feba775886045bb52ebd3fa8f3ed" }
+oxiguitar-host = { git = "https://github.com/mateusrdp/oxiguitar", rev = "ff9d032ad3c8feba775886045bb52ebd3fa8f3ed" }
 
 # Plugins deny `unsafe` rather than forbid it: `export_plugin!` allows it on
 # the two attributes it generates, and nowhere else.
