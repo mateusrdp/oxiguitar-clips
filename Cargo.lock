@@ -1000,9 +1000,9 @@ checksum = "a8772fd8e55385dc7104fa6fc62b7fd11905bb596c8ee9e76b8236f2e3cd5a0d"
 
 [[package]]
 name = "rusty_mp3"
-version = "1.2.2"
+version = "1.2.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c1741bfe603a47c4bb263f00d4f8d65a97ae4a970a26287f1c38ff00aa9a52ae"
+checksum = "bfa39650a6826865636a67e2e324a35b0e932f97b0b03d880cbcc4c913944751"
 
 [[package]]
 name = "semver"
