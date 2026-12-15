@@ -1,0 +1,2175 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "7c8d723908384a26232532eb6112cce92d10e8f9",
+  "generatedAt": "2026-12-14T14:28:40.120Z",
+  "files": {
+    ".github/dependabot.yml": {
+      "filePath": ".github/dependabot.yml",
+      "contentHash": "b0ddef8a72c67cb34f232072cfcc4add23a82cc793edf2e71d5820bc98bc809b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 24,
+      "hasStructuralAnalysis": false
+    },
+    ".github/pull_request_template.md": {
+      "filePath": ".github/pull_request_template.md",
+      "contentHash": "c47f34a75288774376f03a880fd7d180746f6034a5e345700913de091adc3f5f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 15,
+      "hasStructuralAnalysis": false
+    },
+    ".github/workflows/ci.yml": {
+      "filePath": ".github/workflows/ci.yml",
+      "contentHash": "1bcb24be05091638f04b1961aa181e1de741780402b5a7521dc459088f30504d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 175,
+      "hasStructuralAnalysis": false
+    },
+    ".github/workflows/docs.yml": {
+      "filePath": ".github/workflows/docs.yml",
+      "contentHash": "b4acc07e4eb22d548362866dacb9c5e080e08231a24f57ad1f783fcec5316623",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 90,
+      "hasStructuralAnalysis": false
+    },
+    ".github/workflows/publish.yml": {
+      "filePath": ".github/workflows/publish.yml",
+      "contentHash": "75de3b4547da3514f1dd9d5bd8455d7b55deaf621a1ad47f17bc68c90646cf4b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 29,
+      "hasStructuralAnalysis": false
+    },
+    ".github/workflows/release.yml": {
+      "filePath": ".github/workflows/release.yml",
+      "contentHash": "12d48d64fed4c711c6b4abbf20ed61beaf5450a741da147f81d34886c528760b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 40,
+      "hasStructuralAnalysis": false
+    },
+    "CHANGELOG.md": {
+      "filePath": "CHANGELOG.md",
+      "contentHash": "78f35c24c901456f494f58822946f5b5804801f27a9733a10c13d956b20fa977",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 72,
+      "hasStructuralAnalysis": false
+    },
+    "CLAUDE.md": {
+      "filePath": "CLAUDE.md",
+      "contentHash": "950e29245c51a5d12252e172b8c766fb077954fab577a055e445f313d0504e25",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 36,
+      "hasStructuralAnalysis": false
+    },
+    "CONTRIBUTING.md": {
+      "filePath": "CONTRIBUTING.md",
+      "contentHash": "ab5785929a7329db4e305c42756ad77f70d4d6eb7dc8b968cde6afd75118112b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 25,
+      "hasStructuralAnalysis": false
+    },
+    "Cargo.toml": {
+      "filePath": "Cargo.toml",
+      "contentHash": "884c9d2f73ef789df007849f8bbe636ab0b39f1d5e6168a5b1b11027fcabd320",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 74,
+      "hasStructuralAnalysis": false
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "a416d87ff0a923b2a7efd788712500ddad2bb74dda59aab1e090b06b14e35840",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 86,
+      "hasStructuralAnalysis": false
+    },
+    "build-oxp.sh": {
+      "filePath": "build-oxp.sh",
+      "contentHash": "821ac633893e678abf5e1f998fb35f617a6c10b0a0456a5554b175706a40d136",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 79,
+      "hasStructuralAnalysis": false
+    },
+    "clippy.toml": {
+      "filePath": "clippy.toml",
+      "contentHash": "f47870687bec93d43189402220733f9f496cb22ec33914d2c35c4dc65c3ffa11",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": false
+    },
+    "deny.toml": {
+      "filePath": "deny.toml",
+      "contentHash": "e3533f4749ad3b5cc1868bf4a1ac96a33af22c34c142249de95883fda9e27bd7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 65,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/book.toml": {
+      "filePath": "docs/manual/book.toml",
+      "contentHash": "0ab3b2418478e4027c9c541a73870123abe8a92b3319d52589832d743974d627",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/README.md": {
+      "filePath": "docs/manual/src/README.md",
+      "contentHash": "30cdaa20581bfc9920fbe22444c10665be00f61ddb51b43289982cd3a1bbb188",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/SUMMARY.md": {
+      "filePath": "docs/manual/src/SUMMARY.md",
+      "contentHash": "7cb7866dde4f44f4accd042959671457c8dc8e6915b2884f763cf8c5d59262ed",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/credits.md": {
+      "filePath": "docs/manual/src/credits.md",
+      "contentHash": "702cb20f2633c5645ca82f283d8e745cab02793d9feb45518487393d5d74f572",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 29,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/features.md": {
+      "filePath": "docs/manual/src/features.md",
+      "contentHash": "1b3138c3c1ea02c65932a0b3c0e4e64aabb63e2904c1d35f00ac37b91890a6a9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/how-it-works.md": {
+      "filePath": "docs/manual/src/how-it-works.md",
+      "contentHash": "d185d29f2df608defed97d31223f2122614492afcb409540a7c6410db74cd103",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 35,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/install.md": {
+      "filePath": "docs/manual/src/install.md",
+      "contentHash": "3f3341e1171fb4f920b13b8fb69f68c29e4f57b91bb08b314b32fdbdf625a99d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 61,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/requirements.md": {
+      "filePath": "docs/manual/src/requirements.md",
+      "contentHash": "5e38c32280ec2e7c0925088aa0686da072c229d4d314bebcbf629fc4828fa51e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 13,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/testing.md": {
+      "filePath": "docs/manual/src/testing.md",
+      "contentHash": "c7653c08cebfa2d5a2af6653bb02cf30937033a11a2d981422a2cdeb2e6ecc73",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 53,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/use-cases.md": {
+      "filePath": "docs/manual/src/use-cases.md",
+      "contentHash": "a15238e7b985ecfb52bf97ee7b12de7fec619be9b9f23e238ae8774ec2404b08",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 32,
+      "hasStructuralAnalysis": false
+    },
+    "manifest.json": {
+      "filePath": "manifest.json",
+      "contentHash": "4dc550b7645da415c78a108580d769cdc05778f4935a2dcfcc70beb220a56d01",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 23,
+      "hasStructuralAnalysis": false
+    },
+    "rustfmt.toml": {
+      "filePath": "rustfmt.toml",
+      "contentHash": "d461d42d0e324e3bd489a46e068794c0358a9f542c90495ed15ee2e581cb66ad",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": false
+    },
+    "scripts/apt-install.sh": {
+      "filePath": "scripts/apt-install.sh",
+      "contentHash": "d606561debc45b9bae8a67a795d18331c47808cba1641803251be82707b6b664",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 141,
+      "hasStructuralAnalysis": false
+    },
+    "scripts/test-all.py": {
+      "filePath": "scripts/test-all.py",
+      "contentHash": "374f7453d6246c4fe59ed3d51adc808dacc155e8f821ea4467b71f98dc8d97cb",
+      "functions": [
+        {
+          "name": "resolved",
+          "params": [
+            "cmd",
+            "env"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "run_capture",
+          "params": [
+            "cmd",
+            "cwd",
+            "env",
+            "timeout"
+          ],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "stream",
+          "params": [
+            "cmd",
+            "out",
+            "env",
+            "on_line",
+            "cwd"
+          ],
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "load_suite",
+          "params": [],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "host_triple",
+          "params": [],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "this_os",
+          "params": [],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "this_arch",
+          "params": [],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "applies_here",
+          "params": [
+            "item"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "why_not_here",
+          "params": [
+            "item"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "repository",
+          "params": [
+            "suite"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "sha256_of",
+          "params": [
+            "path"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "describe_corpus",
+          "params": [
+            "corpus",
+            "out"
+          ],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "exe_key",
+          "params": [
+            "path"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "package_name",
+          "params": [
+            "package_id"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "run_stage",
+          "params": [
+            "stage",
+            "out",
+            "env",
+            "args"
+          ],
+          "exported": true,
+          "lineCount": 46
+        },
+        {
+          "name": "run_setup",
+          "params": [
+            "step",
+            "out",
+            "env"
+          ],
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "parse_features",
+          "params": [
+            "path"
+          ],
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "matches",
+          "params": [
+            "token",
+            "tests"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "check_features",
+          "params": [
+            "path",
+            "tests",
+            "stages"
+          ],
+          "exported": true,
+          "lineCount": 31
+        },
+        {
+          "name": "version_key",
+          "params": [
+            "tag"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "latest_core_tag",
+          "params": [
+            "out"
+          ],
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "exe",
+          "params": [
+            "name"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "cargo_target_dir",
+          "params": [
+            "cwd",
+            "env"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "cargo_with_progress",
+          "params": [
+            "cmd",
+            "cwd",
+            "out",
+            "env",
+            "label"
+          ],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "cache_dir",
+          "params": [],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "prepare_core",
+          "params": [
+            "args",
+            "out",
+            "env"
+          ],
+          "exported": true,
+          "lineCount": 36
+        },
+        {
+          "name": "core_reads_archives",
+          "params": [
+            "core"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "pack_plugin",
+          "params": [
+            "library",
+            "manifest",
+            "folder",
+            "file"
+          ],
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "build_plugin_files",
+          "params": [
+            "suite",
+            "args",
+            "out",
+            "env",
+            "dest",
+            "archives"
+          ],
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "run_contract",
+          "params": [
+            "core",
+            "files",
+            "out",
+            "env",
+            "needed"
+          ],
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "info_text",
+          "params": [
+            "cli",
+            "file",
+            "env",
+            "names"
+          ],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "plugin_names",
+          "params": [
+            "suite"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "fetch_readers",
+          "params": [
+            "core",
+            "names",
+            "out",
+            "env",
+            "out_dir"
+          ],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "corpus_through_core",
+          "params": [
+            "core",
+            "plugin_dir",
+            "corpus",
+            "cfg",
+            "out",
+            "env",
+            "out_dir",
+            "ours",
+            "readers"
+          ],
+          "exported": true,
+          "lineCount": 92
+        },
+        {
+          "name": "env_info",
+          "params": [
+            "args",
+            "suite",
+            "corpus_info"
+          ],
+          "exported": true,
+          "lineCount": 37
+        },
+        {
+          "name": "read_corpus_reports",
+          "params": [
+            "report_dir"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "tail",
+          "params": [
+            "lines",
+            "n"
+          ],
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "write_summary",
+          "params": [
+            "path",
+            "info",
+            "stages",
+            "results",
+            "failures",
+            "crashes",
+            "corpus_reports",
+            "features",
+            "log_name",
+            "contract_fails",
+            "hashes"
+          ],
+          "exported": true,
+          "lineCount": 107
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 227
+        }
+      ],
+      "classes": [
+        {
+          "name": "Out",
+          "methods": [
+            "__init__",
+            "stamp",
+            "logline",
+            "section",
+            "say",
+            "_clear_bar",
+            "progress",
+            "end_progress",
+            "close"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 68
+        },
+        {
+          "name": "Cargo",
+          "methods": [
+            "__init__",
+            "_count_lock_packages",
+            "build",
+            "ident",
+            "list_tests",
+            "test_id",
+            "run"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 158
+        }
+      ],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "_dt"
+          ]
+        },
+        {
+          "source": "hashlib",
+          "specifiers": [
+            "hashlib"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "platform",
+          "specifiers": [
+            "platform"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "shutil",
+          "specifiers": [
+            "shutil"
+          ]
+        },
+        {
+          "source": "subprocess",
+          "specifiers": [
+            "subprocess"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "threading",
+          "specifiers": [
+            "threading"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "tempfile",
+          "specifiers": [
+            "tempfile"
+          ]
+        },
+        {
+          "source": "urllib.error",
+          "specifiers": [
+            "urllib.error"
+          ]
+        },
+        {
+          "source": "urllib.parse",
+          "specifiers": [
+            "urllib.parse"
+          ]
+        },
+        {
+          "source": "urllib.request",
+          "specifiers": [
+            "urllib.request"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        }
+      ],
+      "exports": [
+        "Out",
+        "resolved",
+        "run_capture",
+        "stream",
+        "load_suite",
+        "host_triple",
+        "this_os",
+        "this_arch",
+        "applies_here",
+        "why_not_here",
+        "repository",
+        "sha256_of",
+        "describe_corpus",
+        "exe_key",
+        "package_name",
+        "Cargo",
+        "run_stage",
+        "run_setup",
+        "parse_features",
+        "matches",
+        "check_features",
+        "version_key",
+        "latest_core_tag",
+        "exe",
+        "cargo_target_dir",
+        "cargo_with_progress",
+        "cache_dir",
+        "prepare_core",
+        "core_reads_archives",
+        "pack_plugin",
+        "build_plugin_files",
+        "run_contract",
+        "info_text",
+        "plugin_names",
+        "fetch_readers",
+        "corpus_through_core",
+        "env_info",
+        "read_corpus_reports",
+        "tail",
+        "write_summary",
+        "main"
+      ],
+      "totalLines": 1394,
+      "hasStructuralAnalysis": true
+    },
+    "src/clip.rs": {
+      "filePath": "src/clip.rs",
+      "contentHash": "404379305d324dcb9a3e980a65220278797899a2411772923e5047ce508a966d",
+      "functions": [
+        {
+          "name": "from_text",
+          "owner": "Clip",
+          "params": [
+            "text"
+          ],
+          "returnType": "Option<Clip>",
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "to_text",
+          "owner": "Clip",
+          "params": [],
+          "returnType": "String",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "ends",
+          "owner": "Clip",
+          "params": [],
+          "returnType": "f64",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "name",
+          "owner": "Clip",
+          "params": [],
+          "returnType": "&str",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "file",
+          "owner": "Clip",
+          "params": [
+            "score_folder"
+          ],
+          "returnType": "Option<PathBuf>",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "of",
+          "owner": "Clip",
+          "params": [
+            "file",
+            "seconds",
+            "relative",
+            "score_folder"
+          ],
+          "returnType": "(Clip, bool)",
+          "exported": true,
+          "lineCount": 35
+        }
+      ],
+      "classes": [
+        {
+          "name": "Clip",
+          "methods": [
+            "from_text",
+            "to_text",
+            "ends",
+            "name",
+            "file",
+            "of"
+          ],
+          "properties": [
+            "path",
+            "relative",
+            "seconds",
+            "offset"
+          ],
+          "exported": true,
+          "lineCount": 12
+        }
+      ],
+      "imports": [
+        {
+          "source": "std::path",
+          "specifiers": [
+            "Path",
+            "PathBuf"
+          ]
+        },
+        {
+          "source": "oxiguitar_plugin::serde_json",
+          "specifiers": [
+            "self",
+            "Value"
+          ]
+        }
+      ],
+      "exports": [
+        "Clip",
+        "from_text",
+        "to_text",
+        "ends",
+        "name",
+        "file",
+        "of"
+      ],
+      "totalLines": 201,
+      "hasStructuralAnalysis": true
+    },
+    "src/decode.rs": {
+      "filePath": "src/decode.rs",
+      "contentHash": "75ab2d262fa68a0eaba059f05f66323e4da1d87e988bd5fa4e5c5ce47f1eabb4",
+      "functions": [
+        {
+          "name": "frames",
+          "owner": "Audio",
+          "params": [],
+          "returnType": "usize",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "seconds",
+          "owner": "Audio",
+          "params": [],
+          "returnType": "f64",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "file",
+          "owner": "",
+          "params": [
+            "path"
+          ],
+          "returnType": "Result<Audio, String>",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "bytes",
+          "owner": "",
+          "params": [
+            "data",
+            "extension"
+          ],
+          "returnType": "Result<Audio, String>",
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "is_ogg_opus",
+          "owner": "",
+          "params": [
+            "data"
+          ],
+          "returnType": "bool",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "opus",
+          "owner": "",
+          "params": [
+            "data"
+          ],
+          "returnType": "Result<Audio, String>",
+          "exported": false,
+          "lineCount": 29
+        },
+        {
+          "name": "other",
+          "owner": "",
+          "params": [
+            "data",
+            "extension"
+          ],
+          "returnType": "Result<Audio, String>",
+          "exported": false,
+          "lineCount": 65
+        },
+        {
+          "name": "push_stereo",
+          "owner": "",
+          "params": [
+            "out",
+            "block",
+            "channels"
+          ],
+          "exported": false,
+          "lineCount": 10
+        }
+      ],
+      "classes": [
+        {
+          "name": "Audio",
+          "methods": [
+            "frames",
+            "seconds"
+          ],
+          "properties": [
+            "rate",
+            "samples"
+          ],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "imports": [
+        {
+          "source": "std::path",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "symphonia::core::codecs::audio",
+          "specifiers": [
+            "AudioDecoderOptions"
+          ]
+        },
+        {
+          "source": "symphonia::core::errors::Error as SymphoniaError",
+          "specifiers": [
+            "symphonia::core::errors::Error as SymphoniaError"
+          ]
+        },
+        {
+          "source": "symphonia::core::formats::probe",
+          "specifiers": [
+            "Hint"
+          ]
+        },
+        {
+          "source": "symphonia::core::formats",
+          "specifiers": [
+            "FormatOptions",
+            "TrackType"
+          ]
+        },
+        {
+          "source": "symphonia::core::io",
+          "specifiers": [
+            "MediaSourceStream"
+          ]
+        },
+        {
+          "source": "symphonia::core::meta",
+          "specifiers": [
+            "MetadataOptions"
+          ]
+        }
+      ],
+      "exports": [
+        "Audio",
+        "frames",
+        "seconds",
+        "file",
+        "bytes"
+      ],
+      "totalLines": 309,
+      "hasStructuralAnalysis": true
+    },
+    "src/dialog.rs": {
+      "filePath": "src/dialog.rs",
+      "contentHash": "e1eb70524c9ab1daef69259d48fdff500122860426b45094e37bca6b2301757b",
+      "functions": [
+        {
+          "name": "editing",
+          "owner": "Shared",
+          "params": [],
+          "returnType": "MutexGuard<'_, Option<Editing>>",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "beat_at",
+          "owner": "",
+          "params": [
+            "score",
+            "[t, s, bar, v, b]"
+          ],
+          "returnType": "Option<&Beat>",
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "beat_at_mut",
+          "owner": "",
+          "params": [
+            "score",
+            "[t, s, bar, v, b]"
+          ],
+          "returnType": "Option<&mut Beat>",
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "clip_of",
+          "owner": "",
+          "params": [
+            "beat"
+          ],
+          "returnType": "Option<Clip>",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "set_clip",
+          "owner": "",
+          "params": [
+            "beat",
+            "clip"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "first_place",
+          "owner": "",
+          "params": [
+            "score",
+            "selection"
+          ],
+          "returnType": "Option<Place>",
+          "exported": false,
+          "lineCount": 31
+        },
+        {
+          "name": "takes_a_clip",
+          "owner": "",
+          "params": [
+            "beat"
+          ],
+          "returnType": "bool",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "score_folder",
+          "owner": "",
+          "params": [
+            "host"
+          ],
+          "returnType": "Option<PathBuf>",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "relative_by_default",
+          "owner": "",
+          "params": [
+            "host"
+          ],
+          "returnType": "bool",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "open",
+          "owner": "",
+          "params": [
+            "host",
+            "shared"
+          ],
+          "returnType": "Result<String, Error>",
+          "exported": true,
+          "lineCount": 34
+        },
+        {
+          "name": "run",
+          "owner": null,
+          "params": [
+            "_options"
+          ],
+          "returnType": "Result<String, Error>",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "parse_offset",
+          "owner": "",
+          "params": [
+            "text"
+          ],
+          "returnType": "Option<f64>",
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "offset_text",
+          "owner": "",
+          "params": [
+            "seconds"
+          ],
+          "returnType": "String",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "length",
+          "owner": "",
+          "params": [
+            "seconds"
+          ],
+          "returnType": "String",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "properties",
+          "owner": "",
+          "params": [
+            "shared"
+          ],
+          "returnType": "Vec<(String, View)>",
+          "exported": true,
+          "lineCount": 35
+        },
+        {
+          "name": "on",
+          "owner": "Dialog",
+          "params": [
+            "callback",
+            "args"
+          ],
+          "exported": true,
+          "lineCount": 34
+        },
+        {
+          "name": "finish",
+          "owner": "Dialog",
+          "params": [
+            "ok"
+          ],
+          "returnType": "Result<(), Error>",
+          "exported": true,
+          "lineCount": 64
+        },
+        {
+          "name": "choose",
+          "owner": "Dialog",
+          "params": [],
+          "exported": false,
+          "lineCount": 31
+        }
+      ],
+      "classes": [
+        {
+          "name": "Editing",
+          "methods": [],
+          "properties": [
+            "place",
+            "had",
+            "chosen",
+            "removed",
+            "relative",
+            "offset",
+            "problem"
+          ],
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "Shared",
+          "methods": [
+            "editing"
+          ],
+          "properties": [
+            "editing"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "ClipTool",
+          "methods": [
+            "run"
+          ],
+          "properties": [
+            "host",
+            "shared"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "Dialog",
+          "methods": [
+            "on",
+            "finish",
+            "choose"
+          ],
+          "properties": [
+            "host",
+            "shared"
+          ],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "imports": [
+        {
+          "source": "std::path",
+          "specifiers": [
+            "Path",
+            "PathBuf"
+          ]
+        },
+        {
+          "source": "std::sync",
+          "specifiers": [
+            "Arc",
+            "Mutex",
+            "MutexGuard",
+            "PoisonError"
+          ]
+        },
+        {
+          "source": "oxiguitar_plugin::score",
+          "specifiers": [
+            "Beat",
+            "BeatKind",
+            "Score"
+          ]
+        },
+        {
+          "source": "oxiguitar_plugin::serde_json",
+          "specifiers": [
+            "Value"
+          ]
+        },
+        {
+          "source": "oxiguitar_plugin",
+          "specifiers": [
+            "Error",
+            "Host",
+            "Selection",
+            "Tool"
+          ]
+        },
+        {
+          "source": "crate::clip",
+          "specifiers": [
+            "Clip",
+            "OFFSET_MAX"
+          ]
+        },
+        {
+          "source": "crate",
+          "specifiers": [
+            "decode"
+          ]
+        }
+      ],
+      "exports": [
+        "Shared",
+        "clip_of",
+        "set_clip",
+        "open",
+        "ClipTool",
+        "Dialog",
+        "parse_offset",
+        "offset_text",
+        "properties",
+        "on",
+        "finish"
+      ],
+      "totalLines": 624,
+      "hasStructuralAnalysis": true
+    },
+    "src/draw.rs": {
+      "filePath": "src/draw.rs",
+      "contentHash": "bbd1d91485fa14573c654dac179698843698c6ba2f57838a0ff0895e66621b90",
+      "functions": [
+        {
+          "name": "clip_at",
+          "owner": "",
+          "params": [
+            "place"
+          ],
+          "returnType": "Option<Clip>",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "draw",
+          "owner": "",
+          "params": [
+            "places",
+            "times"
+          ],
+          "returnType": "Vec<Drawn>",
+          "exported": true,
+          "lineCount": 37
+        },
+        {
+          "name": "crosses_a_jump",
+          "owner": "",
+          "params": [
+            "bars",
+            "from",
+            "to"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "drawn",
+          "owner": "",
+          "params": [
+            "place",
+            "clip",
+            "played",
+            "warned"
+          ],
+          "returnType": "Drawn",
+          "exported": false,
+          "lineCount": 63
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "oxiguitar_plugin::display",
+          "specifiers": [
+            "Anchor",
+            "Font",
+            "Item",
+            "Paint",
+            "PathCmd",
+            "Point"
+          ]
+        },
+        {
+          "source": "oxiguitar_plugin",
+          "specifiers": [
+            "DrawPlace",
+            "DrawTimes",
+            "Drawn",
+            "DrawnRun",
+            "PlayedBar"
+          ]
+        },
+        {
+          "source": "crate::clip",
+          "specifiers": [
+            "Clip"
+          ]
+        }
+      ],
+      "exports": [
+        "clip_at",
+        "draw",
+        "crosses_a_jump"
+      ],
+      "totalLines": 332,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib.rs": {
+      "filePath": "src/lib.rs",
+      "contentHash": "68b2e8a14ebf761dd23cc28e39cec1df1580d80d6166f108edf84a08200da944",
+      "functions": [
+        {
+          "name": "start",
+          "owner": null,
+          "params": [
+            "host"
+          ],
+          "returnType": "Result<ClipsPlugin, Error>",
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "effect",
+          "owner": null,
+          "params": [
+            "id"
+          ],
+          "returnType": "Option<&dyn Effect>",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "tool",
+          "owner": null,
+          "params": [
+            "id"
+          ],
+          "returnType": "Option<&dyn Tool>",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "ui",
+          "owner": null,
+          "params": [],
+          "returnType": "Option<&dyn Ui>",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "drawer",
+          "owner": null,
+          "params": [],
+          "returnType": "Option<&dyn Drawer>",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "shown",
+          "owner": null,
+          "params": [
+            "view",
+            "_track"
+          ],
+          "returnType": "Result<(), Error>",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "callback",
+          "owner": null,
+          "params": [
+            "view",
+            "callback",
+            "args"
+          ],
+          "returnType": "Result<(), Error>",
+          "exported": false,
+          "lineCount": 16
+        },
+        {
+          "name": "closed",
+          "owner": null,
+          "params": [
+            "view",
+            "_accepted"
+          ],
+          "returnType": "Result<(), Error>",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "draw",
+          "owner": null,
+          "params": [
+            "places",
+            "times"
+          ],
+          "returnType": "Result<Vec<Drawn>, Error>",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "clicked",
+          "owner": null,
+          "params": [
+            "_place",
+            "_at",
+            "_double"
+          ],
+          "returnType": "Result<String, Error>",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "prepare",
+          "owner": null,
+          "params": [
+            "prepare"
+          ],
+          "returnType": "Result<Box<dyn Processor>, Error>",
+          "exported": false,
+          "lineCount": 54
+        },
+        {
+          "name": "process",
+          "owner": null,
+          "params": [
+            "_left",
+            "_right"
+          ],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "process_at",
+          "owner": null,
+          "params": [
+            "left",
+            "right",
+            "time",
+            "step"
+          ],
+          "exported": false,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "ClipsPlugin",
+          "methods": [
+            "start",
+            "effect",
+            "tool",
+            "ui",
+            "drawer",
+            "shown",
+            "callback",
+            "closed",
+            "draw",
+            "clicked",
+            "prepare"
+          ],
+          "properties": [
+            "host",
+            "tool",
+            "dialog",
+            "shared"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "Playing",
+          "methods": [
+            "process",
+            "process_at"
+          ],
+          "properties": [],
+          "exported": false,
+          "lineCount": 1
+        }
+      ],
+      "imports": [
+        {
+          "source": "std::path",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "std::sync",
+          "specifiers": [
+            "Arc"
+          ]
+        },
+        {
+          "source": "oxiguitar_plugin::audio",
+          "specifiers": [
+            "PrepareEffect"
+          ]
+        },
+        {
+          "source": "oxiguitar_plugin::display",
+          "specifiers": [
+            "Point"
+          ]
+        },
+        {
+          "source": "oxiguitar_plugin",
+          "specifiers": [
+            "DrawPlace",
+            "DrawTimes",
+            "Drawer",
+            "Drawn",
+            "Effect",
+            "Error",
+            "Host",
+            "Level",
+            "Plugin",
+            "Processor",
+            "Tool",
+            "TrackView",
+            "Ui"
+          ]
+        }
+      ],
+      "exports": [
+        "ClipsPlugin"
+      ],
+      "totalLines": 375,
+      "hasStructuralAnalysis": true
+    },
+    "src/sound.rs": {
+      "filePath": "src/sound.rs",
+      "contentHash": "07ffcb717408b747f6e13c2ae80a8a7068c0fa7e09a70d61ef786d7a601e5459",
+      "functions": [
+        {
+          "name": "at_rate",
+          "owner": "",
+          "params": [
+            "path",
+            "rate"
+          ],
+          "returnType": "Result<Arc<Vec<f32>>, String>",
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "resample",
+          "owner": "",
+          "params": [
+            "audio",
+            "rate"
+          ],
+          "returnType": "Result<Vec<f32>, String>",
+          "exported": false,
+          "lineCount": 16
+        },
+        {
+          "name": "end",
+          "owner": "Segment",
+          "params": [],
+          "returnType": "i64",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "fmt",
+          "owner": null,
+          "params": [
+            "f"
+          ],
+          "returnType": "std::fmt::Result",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "new",
+          "owner": "Clips",
+          "params": [
+            "segments",
+            "rate",
+            "frames"
+          ],
+          "returnType": "Clips",
+          "exported": true,
+          "lineCount": 36
+        },
+        {
+          "name": "is_empty",
+          "owner": "Clips",
+          "params": [],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "mix",
+          "owner": "Clips",
+          "params": [
+            "segments",
+            "from",
+            "into"
+          ],
+          "exported": false,
+          "lineCount": 18
+        },
+        {
+          "name": "sounds",
+          "owner": "Clips",
+          "params": [
+            "from",
+            "to"
+          ],
+          "returnType": "bool",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "process_at",
+          "owner": "Clips",
+          "params": [
+            "left",
+            "right",
+            "time",
+            "step"
+          ],
+          "exported": true,
+          "lineCount": 37
+        },
+        {
+          "name": "render",
+          "owner": "Clips",
+          "params": [
+            "time",
+            "speed",
+            "n",
+            "jumped"
+          ],
+          "returnType": "bool",
+          "exported": false,
+          "lineCount": 81
+        },
+        {
+          "name": "step",
+          "owner": "Clips",
+          "params": [
+            "s",
+            "segments",
+            "feed",
+            "into"
+          ],
+          "returnType": "Option<Option<usize>>",
+          "exported": false,
+          "lineCount": 47
+        },
+        {
+          "name": "turn",
+          "owner": "Clips",
+          "params": [
+            "s",
+            "segments",
+            "feed",
+            "scratch"
+          ],
+          "returnType": "bool",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "speed_is_one",
+          "owner": "",
+          "params": [
+            "speed"
+          ],
+          "returnType": "bool",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "add",
+          "owner": "",
+          "params": [
+            "left",
+            "right",
+            "out",
+            "gain"
+          ],
+          "exported": false,
+          "lineCount": 12
+        }
+      ],
+      "classes": [
+        {
+          "name": "Key",
+          "methods": [],
+          "properties": [
+            "path",
+            "len",
+            "modified"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "Segment",
+          "methods": [
+            "end"
+          ],
+          "properties": [
+            "start",
+            "sound"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "Clips",
+          "methods": [
+            "fmt",
+            "new",
+            "is_empty",
+            "mix",
+            "sounds",
+            "process_at",
+            "render",
+            "step",
+            "turn"
+          ],
+          "properties": [
+            "rate",
+            "segments",
+            "end",
+            "out",
+            "feed",
+            "stretch",
+            "next",
+            "speed",
+            "fade"
+          ],
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "Stretch",
+          "methods": [],
+          "properties": [
+            "session",
+            "tempo",
+            "commands",
+            "lost",
+            "broken"
+          ],
+          "exported": false,
+          "lineCount": 11
+        }
+      ],
+      "imports": [
+        {
+          "source": "std::collections",
+          "specifiers": [
+            "HashMap"
+          ]
+        },
+        {
+          "source": "std::path",
+          "specifiers": [
+            "Path",
+            "PathBuf"
+          ]
+        },
+        {
+          "source": "std::sync",
+          "specifiers": [
+            "Arc",
+            "Mutex",
+            "PoisonError",
+            "Weak"
+          ]
+        },
+        {
+          "source": "std::time",
+          "specifiers": [
+            "SystemTime"
+          ]
+        },
+        {
+          "source": "timestretch",
+          "specifiers": [
+            "Parameters",
+            "PreparedSession",
+            "ProcessStatus",
+            "SessionConfig",
+            "SourceAccess",
+            "StreamSession",
+            "TempoRate"
+          ]
+        },
+        {
+          "source": "crate",
+          "specifiers": [
+            "decode"
+          ]
+        }
+      ],
+      "exports": [
+        "at_rate",
+        "Segment",
+        "Clips",
+        "new",
+        "is_empty",
+        "process_at"
+      ],
+      "totalLines": 579,
+      "hasStructuralAnalysis": true
+    },
+    "tests/contract.rs": {
+      "filePath": "tests/contract.rs",
+      "contentHash": "160a8ad611667413c6c7011480cd5e5388bc85756e148748767a7299b60b880a",
+      "functions": [
+        {
+          "name": "ours",
+          "owner": "",
+          "params": [],
+          "returnType": "&'static Path",
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "the_plugin_file_keeps_the_contract",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "the_clips_run_in_real_time",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 29
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "std::path",
+          "specifiers": [
+            "Path",
+            "PathBuf"
+          ]
+        },
+        {
+          "source": "std::sync",
+          "specifiers": [
+            "Arc",
+            "OnceLock"
+          ]
+        },
+        {
+          "source": "oxiguitar_host",
+          "specifiers": [
+            "Plugins",
+            "SharedSettings",
+            "Unheard"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 65,
+      "hasStructuralAnalysis": true
+    },
+    "tests/realtime.rs": {
+      "filePath": "tests/realtime.rs",
+      "contentHash": "b6b35d8408bc2a2fb37a41991f558ef3c6b2bc5357cc7b3cdf1f04f9bae149b4",
+      "functions": [
+        {
+          "name": "count",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "alloc",
+          "owner": null,
+          "params": [
+            "layout"
+          ],
+          "returnType": "*mut u8",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "dealloc",
+          "owner": null,
+          "params": [
+            "ptr",
+            "layout"
+          ],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "realloc",
+          "owner": null,
+          "params": [
+            "ptr",
+            "layout",
+            "size"
+          ],
+          "returnType": "*mut u8",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "playing_clips_allocates_nothing",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 43
+        }
+      ],
+      "classes": [
+        {
+          "name": "Counting",
+          "methods": [
+            "alloc",
+            "dealloc",
+            "realloc"
+          ],
+          "properties": [],
+          "exported": false,
+          "lineCount": 1
+        }
+      ],
+      "imports": [
+        {
+          "source": "std::alloc",
+          "specifiers": [
+            "GlobalAlloc",
+            "Layout",
+            "System"
+          ]
+        },
+        {
+          "source": "std::cell",
+          "specifiers": [
+            "Cell"
+          ]
+        },
+        {
+          "source": "std::sync",
+          "specifiers": [
+            "Arc"
+          ]
+        },
+        {
+          "source": "oxiguitar_clips_plugin::sound",
+          "specifiers": [
+            "Clips",
+            "Segment"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 101,
+      "hasStructuralAnalysis": true
+    },
+    "tests/suite.json": {
+      "filePath": "tests/suite.json",
+      "contentHash": "9453ec2d05ce941a83c3b87ed04152a8026246676ddc0f4aa69660d43499fe07",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": false
+    },
+    "ui/clips.slint": {
+      "filePath": "ui/clips.slint",
+      "contentHash": "424cbacbadca62601d779581e17470843cfcacde73ef4a1783b28e2b2b113eed",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 117,
+      "hasStructuralAnalysis": false
+    }
+  }
+}
