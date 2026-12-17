@@ -13,6 +13,7 @@ All notable changes to the audio clips plugin. The format follows [Keep a Change
 - **OxiGuitar's SDK v0.29.3** (from v0.29.0), and the manifest asks for plugin interface 3.3 (from 3.0). The README and the manual's Requirements say OxiGuitar 0.29 or later, without the notes on what older releases of the plugin needed; the Cargo.toml comments no longer tell the SDK's history. Dependencies updated in Cargo.lock.
 - Screenshots retaken in the dark theme, with the current window: the palette's Clip tool.
 - Fewer needless copies: clones the compiler doesn't need, and conversions that only cloned, are gone; the window's Slint file no longer names an old interface version.
+- Screenshots retaken in the dark theme, with the current window: a clip on a rest, in the README and the manual.
 
 ### Security
 

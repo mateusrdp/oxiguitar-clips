@@ -10,7 +10,7 @@
 3. Choose a WAV, FLAC, MP3 or Opus file in the system's file dialog, and whether to keep its path **relative to the score** or **absolute**. Relative: move or share the score's folder with the score and its `.oxg` file, and the clip comes along. Absolute: the score can move, and the file stays where it is.
 4. The page shows a speaker and the file's name at the rest, and a line to the beat where the clip ends:
 
-![A clip on a rest: a speaker and the file's name at the rest, and a line running across the next system to where the clip ends](images/page.png)
+![A clip on a rest: a speaker and the file's name at the rest, and a line running on to where the clip ends](images/page.png)
 
 Click the clip on the page to change or remove it.
 
