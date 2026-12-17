@@ -8,7 +8,7 @@ multitrack recorder.
 
 In plain words: everything else in OxiGuitar is notes that a plugin turns into sound. A clip is a recording, laid on a rest of the score and played in time with it, kept in tune at practice speeds by time-stretching. The [manual](https://mateusrdp.github.io/oxiguitar-clips/) shows how to add one.
 
-![A clip on a rest of OxiGuitar's notes-and-rests reference, its line running across the next system to where the clip ends](docs/images/page.png)
+![A clip on a rest of OxiGuitar's notes-and-rests reference, its line running on to where the clip ends](docs/images/page.png)
 
 - **The Clip tool** (the palette's Plugins section): with the caret on a rest, choose a file in the system's file
   dialog. WAV, FLAC, MP3 and Opus, the formats the
@@ -46,7 +46,7 @@ Released builds come with OxiGuitar's packages and Flatpak repository
 (`oxiguitar-clips`, `io.github.mateusrdp.OxiGuitar.Plugin.clips`), or as
 `clips.oxp` files on this repository's releases: see
 the [manual's install page](https://mateusrdp.github.io/oxiguitar-clips/install.html).
-It needs OxiGuitar 0.25 or later (plugin interface 3.0).
+It needs OxiGuitar 0.29 or later (plugin interface 3.3).
 
 ## Building
 

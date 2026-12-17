@@ -227,7 +227,7 @@ mod missing_files {
             match request {
                 HostRequest::Notify { level, text, .. } => {
                     assert!(matches!(level, Level::Warning), "{text}");
-                    self.0.lock().unwrap().push(text.to_string());
+                    self.0.lock().unwrap().push(text);
                     Ok(HostAnswer::Done)
                 }
                 HostRequest::ScoreFile => Ok(HostAnswer::ScoreFile(None)),
