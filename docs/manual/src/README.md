@@ -4,7 +4,7 @@ This plugin lets a score play recorded audio along with its notes. Put a clip on
 
 It is not a multitrack recorder: you can't record into OxiGuitar or edit the audio. You add a clip with the **Clip** tool, in the palette's Plugins section ([How to use it](use-cases.md)).
 
-![A clip on a rest: a speaker and the file's name at the rest, and a line running across the next system to where the clip ends](images/page.png)
+![A clip on a rest: a speaker and the file's name at the rest, and a line running on to where the clip ends](images/page.png)
 
 ## Notes and audio, side by side
 
