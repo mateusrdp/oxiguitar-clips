@@ -1,0 +1,2681 @@
+{
+  "version": "1.0.0",
+  "project": {
+    "name": "oxiguitar-clips",
+    "languages": [
+      "json",
+      "markdown",
+      "python",
+      "rust",
+      "shell",
+      "slint",
+      "toml",
+      "yaml"
+    ],
+    "frameworks": [],
+    "description": "The audio clips plugin for OxiGuitar: audio files laid on rests — an intro, a sample, a backing part you have as a recording, a stand-in for a part not written yet — engraved from that beat for as long as they last and played along with the score, in time with it and kept in tune at practice speeds by time-stretching. A clip is the plugin's own data on its beat, saved beside the score in its .oxg file: the file's path, kept relative to the score or absolute, its length, and an offset to line a recording up without editing it. It reads the formats oxiguitar-export writes (WAV, FLAC and MP3 through Symphonia, Opus through opus-pure), plays as an effect that follows the score through the track's volume, pan, mute and solo, and ships as clips.oxp built against the OxiGuitar plugin SDK (interface 3.0) with a Slint dialog. It is not a multitrack recorder: nothing is recorded into OxiGuitar and the audio is not edited.",
+    "analyzedAt": "2026-12-14T14:28:39.911Z",
+    "gitCommitHash": "7c8d723908384a26232532eb6112cce92d10e8f9"
+  },
+  "nodes": [
+    {
+      "id": "file:src/clip.rs",
+      "name": "clip.rs",
+      "type": "file",
+      "filePath": "src/clip.rs",
+      "summary": "What a rest keeps: the plugin's own data on its beat, a JSON object OxiGuitar saves beside the score in its .oxg file. The clip's length is kept with it, so the page can be engraved without opening the file, and its offset: how much later (or, below zero, earlier) than its rest it starts.",
+      "tags": [
+        "clip",
+        "data",
+        "persistence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/clip.rs:Clip",
+      "name": "Clip",
+      "type": "class",
+      "filePath": "src/clip.rs",
+      "summary": "A clip on a rest: the file's path — relative to the score's folder with / between folders, or absolute — whether it is relative, how long the file lasts in seconds when it was chosen, and its offset: seconds after its rest the clip starts, below zero before it, zero unless the user set one (mateusrdp/oxiguitar-clips#8).",
+      "tags": [
+        "clip",
+        "data"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/clip.rs:from_text",
+      "name": "from_text",
+      "type": "function",
+      "filePath": "src/clip.rs",
+      "summary": "Reads the JSON object a rest keeps into a Clip; None when the beat's text is not a clip — a beat that holds anything else simply has no clip.",
+      "tags": [
+        "parsing",
+        "json"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/clip.rs:to_text",
+      "name": "to_text",
+      "type": "function",
+      "filePath": "src/clip.rs",
+      "summary": "Writes a Clip as the JSON object text a rest keeps, so the score saves the clip with everything else.",
+      "tags": [
+        "persistence",
+        "json"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/clip.rs:ends",
+      "name": "ends",
+      "type": "function",
+      "filePath": "src/clip.rs",
+      "summary": "Where the clip ends in seconds from its rest: its length plus its offset — the point the drawn run reaches and the sound stops at.",
+      "tags": [
+        "clip",
+        "timing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/clip.rs:name",
+      "name": "name",
+      "type": "function",
+      "filePath": "src/clip.rs",
+      "summary": "The file's name for display: the last component of the path, relative or absolute.",
+      "tags": [
+        "display"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/clip.rs:file",
+      "name": "file",
+      "type": "function",
+      "filePath": "src/clip.rs",
+      "summary": "Resolves the clip's path to a file: a relative one against the score's folder, an absolute one as it is; None when the score has no folder yet and the path is relative.",
+      "tags": [
+        "path",
+        "resolution"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/clip.rs:of",
+      "name": "of",
+      "type": "function",
+      "filePath": "src/clip.rs",
+      "summary": "Builds a Clip from a chosen file, its length and the keep-relative choice: with pathdiff it makes the path relative to the score's folder when that is asked for and possible, and falls back to the absolute path when it is not; returns the clip and whether it is relative.",
+      "tags": [
+        "path",
+        "constructor"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/dialog.rs",
+      "name": "dialog.rs",
+      "type": "file",
+      "filePath": "src/dialog.rs",
+      "summary": "The palette's Audio Clip tool and the window it opens (ui/clips.slint). The tool, or a click on a clip on the page, opens the dialog for the rest at the caret: choose a file in the system's file dialog, keep its path relative to the score or absolute, start it a little later or earlier than its rest, or remove the clip. OK writes it on the rest as one change the user can undo; Cancel forgets it.",
+      "tags": [
+        "dialog",
+        "tool",
+        "ui"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/dialog.rs:Shared",
+      "name": "Shared",
+      "type": "class",
+      "filePath": "src/dialog.rs",
+      "summary": "What the tool and the dialog share while one is open: the rest being edited (track, system, bar, voice, beat), the file chosen so far, the path-keeping choice, the offset typed, and the problem sentence to show. Behind a mutex; a poisoned lock is taken as an empty edit rather than a crash.",
+      "tags": [
+        "state",
+        "dialog"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/dialog.rs:ClipTool",
+      "name": "ClipTool",
+      "type": "class",
+      "filePath": "src/dialog.rs",
+      "summary": "The palette's Audio Clip tool: its run opens the dialog for the rest at the caret, or on the clip that was clicked. It holds the host and the shared edit state.",
+      "tags": [
+        "tool",
+        "palette"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/dialog.rs:Dialog",
+      "name": "Dialog",
+      "type": "class",
+      "filePath": "src/dialog.rs",
+      "summary": "The Audio Clip window's logic: it sets every property the Slint window shows (file, length, paths, offset, problem) and hears what the user does — choose, remove, the path combo, the offset field, OK and Cancel. finish writes the clip on the rest as one undoable change, or takes it off; a clip that cannot be read or heard leaves the rest as it was and says so.",
+      "tags": [
+        "dialog",
+        "ui",
+        "undo"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/dialog.rs:clip_of",
+      "name": "clip_of",
+      "type": "function",
+      "filePath": "src/dialog.rs",
+      "summary": "The clip a beat keeps, if any: its JSON text read as a Clip.",
+      "tags": [
+        "clip",
+        "beat"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/dialog.rs:set_clip",
+      "name": "set_clip",
+      "type": "function",
+      "filePath": "src/dialog.rs",
+      "summary": "Writes a clip on a beat, or takes it off with None, as the beat's JSON data — the one place the rest's clip changes.",
+      "tags": [
+        "clip",
+        "beat",
+        "persistence"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/dialog.rs:open",
+      "name": "open",
+      "type": "function",
+      "filePath": "src/dialog.rs",
+      "summary": "Opens the dialog for the rest at the caret: checks the beat takes a clip (a rest), fills the shared edit state from the clip it keeps — choosing the relative path by default when the score's folder is known — and shows the window. A beat that takes no clip says so.",
+      "tags": [
+        "dialog",
+        "entry"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/dialog.rs:parse_offset",
+      "name": "parse_offset",
+      "type": "function",
+      "filePath": "src/dialog.rs",
+      "summary": "Reads the offset typed into the dialog, in seconds: a number of seconds (\"-0.25\", \"1,5\", \"2 s\") or of milliseconds (\"250 ms\"), with a sign for before the rest, comma or minus-sign tolerant; None when it is not one or is more than an hour either way (OFFSET_MAX).",
+      "tags": [
+        "parsing",
+        "offset"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/dialog.rs:offset_text",
+      "name": "offset_text",
+      "type": "function",
+      "filePath": "src/dialog.rs",
+      "summary": "Writes an offset in seconds back as the text the offset field shows: empty for none, otherwise the seconds with their sign.",
+      "tags": [
+        "display",
+        "offset"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/dialog.rs:properties",
+      "name": "properties",
+      "type": "function",
+      "filePath": "src/dialog.rs",
+      "summary": "The window's properties from the shared edit state: the file's name or \"None\", whether there is one, its length, the path-keeping choices (relative to the score or absolute), the offset text, and the problem sentence.",
+      "tags": [
+        "ui",
+        "state"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/dialog.rs:on",
+      "name": "on",
+      "type": "function",
+      "filePath": "src/dialog.rs",
+      "summary": "What the dialog does when the window says something: Choose File opens the system's file dialog (rfd, filtered to the formats oxiguitar-export writes) and decodes the file to know its length, Remove Clip clears the edit, the path combo and the offset field update the shared state, OK and Cancel finish it.",
+      "tags": [
+        "dialog",
+        "callbacks"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/dialog.rs:finish",
+      "name": "finish",
+      "type": "function",
+      "filePath": "src/dialog.rs",
+      "summary": "Finishes the edit: OK builds the Clip from the shared state — resolving the path against the score's folder, keeping the chosen offset — and writes it on the rest (or takes it off) as one change the user can undo; Cancel leaves the score untouched.",
+      "tags": [
+        "dialog",
+        "undo",
+        "commit"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/draw.rs",
+      "name": "draw.rs",
+      "type": "file",
+      "filePath": "src/draw.rs",
+      "summary": "The clip on the page: at its rest, a small speaker and the file's name, then a line for as long as the clip lasts, which OxiGuitar draws across beats, bars and systems to the point where the clip ends, with the score's tempo changes. Its hook marks the end. A clip with an offset sounds from its rest plus the offset: the line still starts at the rest and ends where the sound does. What can't play as it looks is laid in the warning red: a clip that runs into the next clip of its track, or past a jump in the playing order.",
+      "tags": [
+        "drawing",
+        "engraving",
+        "layout"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/draw.rs:clip_at",
+      "name": "clip_at",
+      "type": "function",
+      "filePath": "src/draw.rs",
+      "summary": "The clip a place holds, if any: the beat's JSON data read as a Clip, for OxiGuitar to ask where clips are.",
+      "tags": [
+        "drawing",
+        "hit-testing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/draw.rs:draw",
+      "name": "draw",
+      "type": "function",
+      "filePath": "src/draw.rs",
+      "summary": "Engraves every clip place the host offers: at each rest with a clip, the speaker and the file's name, and — when the clip is played — a run from its rest to where the clip ends in score seconds, following the score's tempo changes; the run ends in a hook. A clip running into the next clip of its track, or past a jump in the playing order, is laid in the warning red; both still play.",
+      "tags": [
+        "drawing",
+        "engraving"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/draw.rs:crosses_a_jump",
+      "name": "crosses_a_jump",
+      "type": "function",
+      "filePath": "src/draw.rs",
+      "summary": "Whether a clip's span in score seconds crosses a jump in the playing order — a repeat, an ending, a D.C. — where the score goes elsewhere and the clip plays on; the drawing then lays the clip in the warning red.",
+      "tags": [
+        "drawing",
+        "playback-order"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/decode.rs",
+      "name": "decode.rs",
+      "type": "file",
+      "filePath": "src/decode.rs",
+      "summary": "Reading a clip's file: the formats oxiguitar-export writes. WAV, FLAC and MP3 through Symphonia; Opus (Ogg Opus, .opus) through opus-pure, as Symphonia has no Opus decoder of its own. The file's format is told by its first bytes, never by its name alone. Mono is doubled to both sides; everything comes out stereo at the file's own rate.",
+      "tags": [
+        "decode",
+        "audio",
+        "symphonia",
+        "opus"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/decode.rs:Audio",
+      "name": "Audio",
+      "type": "class",
+      "filePath": "src/decode.rs",
+      "summary": "A clip's sound once read: stereo, interleaved, at the file's own rate — the samples frame by frame, the rate, and how many frames and seconds that is. The dialog keeps one to show the file's length; the effect never sees it, only the samples the effect resampled.",
+      "tags": [
+        "audio",
+        "decoded"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/decode.rs:frames",
+      "name": "frames",
+      "type": "function",
+      "filePath": "src/decode.rs",
+      "summary": "How many frames the decoded sound holds: its samples, two to a frame.",
+      "tags": [
+        "audio"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/decode.rs:seconds",
+      "name": "seconds",
+      "type": "function",
+      "filePath": "src/decode.rs",
+      "summary": "How long the decoded sound lasts in seconds: its frames at its rate. The dialog shows it as the file's length and the clip keeps it, so the page can be engraved without the file.",
+      "tags": [
+        "audio",
+        "timing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/decode.rs:file",
+      "name": "file",
+      "type": "function",
+      "filePath": "src/decode.rs",
+      "summary": "Reads a clip's file into Audio: the format is told by the file's first bytes, never by its name alone, so a mislabelled file still plays or fails honestly.",
+      "tags": [
+        "decode",
+        "file"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/decode.rs:bytes",
+      "name": "bytes",
+      "type": "function",
+      "filePath": "src/decode.rs",
+      "summary": "Reads a clip's sound from bytes: probe the format from the first bytes, decode WAV, FLAC and MP3 through Symphonia and Opus through opus-pure whole, mono doubled to both sides, into stereo at the file's rate. The extension only hints at Opus, whose probe Symphonia does not do.",
+      "tags": [
+        "decode",
+        "symphonia",
+        "opus"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/lib.rs",
+      "name": "lib.rs",
+      "type": "file",
+      "filePath": "src/lib.rs",
+      "summary": "The plugin's hub: the module layout (clip, decode, dialog, draw, sound) and ClipsPlugin, which OxiGuitar loads as clips.oxp — the palette's Audio Clip tool, the dialog it opens, the drawing of clips on the page, and the audio effect that plays them along with the score. export_plugin! generates the .oxp entry point.",
+      "tags": [
+        "plugin",
+        "hub",
+        "oxp",
+        "tested"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/lib.rs:ClipsPlugin",
+      "name": "ClipsPlugin",
+      "type": "class",
+      "filePath": "src/lib.rs",
+      "summary": "The plugin, as OxiGuitar loads it: it places the Audio Clip tool in the palette, shows the dialog, draws the clips on the page, and prepares the audio effect that follows the score. On prepare it reads the track's marked beats as they are played, decodes each clip's file, resamples it once to the sound's rate off the audio thread, and hands the segments to the effect; on play it says where the score is each frame. OxiGuitar knows none of the plugin's data: it carries the clip on the beat and asks the plugin what to draw and what to play.",
+      "tags": [
+        "plugin",
+        "host",
+        "lifecycle"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/sound.rs",
+      "name": "sound.rs",
+      "type": "file",
+      "filePath": "src/sound.rs",
+      "summary": "Playing a track's clips: an effect that follows the score. The clips among a track's marked beats become segments of one virtual sound along the song, at the sound's rate; on the audio thread each call says where the score is and how fast it moves, and the effect adds that stretch of the virtual sound to the track's buffers, after its instrument and its other effects, before its mixer row. At 100 % the samples are copied as they are; at another practice speed they go through a time stretch that keeps their pitch, which allocates nothing and takes no lock. Starting, stopping and jumping fade over 2.5 ms, so nothing clicks.",
+      "tags": [
+        "audio",
+        "effect",
+        "timestretch",
+        "real-time",
+        "tested"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/sound.rs:Segment",
+      "name": "Segment",
+      "type": "class",
+      "filePath": "src/sound.rs",
+      "summary": "One clip's place in the virtual sound: the clip's samples at the sound's rate, where it starts in the sound's seconds, and where it ends — one of the track's segments, repeats unrolled, each with its start in the score's seconds.",
+      "tags": [
+        "audio",
+        "segment"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/sound.rs:Clips",
+      "name": "Clips",
+      "type": "class",
+      "filePath": "src/sound.rs",
+      "summary": "The audio effect: a track's segments as one virtual sound along the song, with a timestretch session prepared for speeds away from 100 %. process_at is called on the audio thread with where the score is and how fast it moves; it mixes the segments that sound in that stretch into the track's buffers, resampled once, through the session when the speed is not 100 %, with 2.5 ms fades over starts, stops and jumps. It allocates nothing and takes no lock while it runs.",
+      "tags": [
+        "audio",
+        "effect",
+        "real-time"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/sound.rs:at_rate",
+      "name": "at_rate",
+      "type": "function",
+      "filePath": "src/sound.rs",
+      "summary": "Resamples a decoded clip's samples once, off the audio thread, to the sound's rate with rubato, so the effect never resamples while it plays: the file's own samples at the file's rate become the sound's samples at the sound's rate.",
+      "tags": [
+        "resample",
+        "rubato",
+        "prepare"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/sound.rs:new",
+      "name": "new",
+      "type": "function",
+      "filePath": "src/sound.rs",
+      "summary": "Prepares the effect for a track: its segments as one virtual sound along the song, ending where the last clip does, with the timestretch session built for the sound's rate and the fades' length. An effect with no segments sounds nothing.",
+      "tags": [
+        "constructor",
+        "prepare"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/sound.rs:is_empty",
+      "name": "is_empty",
+      "type": "function",
+      "filePath": "src/sound.rs",
+      "summary": "Whether the track has no clips to play: nothing to add to the buffers, and nothing to draw the effect for.",
+      "tags": [
+        "audio",
+        "query"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/sound.rs:process_at",
+      "name": "process_at",
+      "type": "function",
+      "filePath": "src/sound.rs",
+      "summary": "One call on the audio thread: the score is at `time` in its seconds and moves `step` of them a frame (0 while it isn't playing). It adds the clips that sound in that stretch to left and right — copied as they are at 100 %, through the time stretch away from it — with a fade over starts, stops, seeks and loops, so nothing clicks. A step of 0 or less fades out what sounded.",
+      "tags": [
+        "audio",
+        "real-time",
+        "audio-thread"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "pipeline:.github/workflows/ci.yml",
+      "name": "ci.yml",
+      "type": "pipeline",
+      "filePath": ".github/workflows/ci.yml",
+      "summary": "Formatting, lint, tests and licence check: fmt, clippy, cargo test (the contract suite and the real-time checks), cargo-deny, and the Features page check, with apt-install.sh proving the .oxp installs into a real OxiGuitar. The final job, ci-success, passes only if every other job passed; branch rules require it before anything merges into develop or main.",
+      "tags": [
+        "ci",
+        "github-actions",
+        "rust"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "pipeline:.github/workflows/docs.yml",
+      "name": "docs.yml",
+      "type": "pipeline",
+      "filePath": ".github/workflows/docs.yml",
+      "summary": "The manual (docs/manual/), mdBook, on GitHub Pages: on pull requests that touch it, build it, so broken links and missing pages show up before the merge; on pushes to main that touch it, and by hand, build it and publish it to https://mateusrdp.github.io/oxiguitar-clips/.",
+      "tags": [
+        "docs",
+        "mdbook",
+        "github-pages"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "pipeline:.github/workflows/publish.yml",
+      "name": "publish.yml",
+      "type": "pipeline",
+      "filePath": ".github/workflows/publish.yml",
+      "summary": "Tells the package repositories and winget when the maintainer publishes a release (#165): oxiguitar-packages' reusable plugin-publish.yml workflow checks the release holds every file and sum, then sends the event. It needs the secrets PACKAGES_TOKEN and WINGET_TOKEN; without them nothing is sent and the run says so. winget is not submitted to yet.",
+      "tags": [
+        "release",
+        "packaging",
+        "winget"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "pipeline:.github/workflows/release.yml",
+      "name": "release.yml",
+      "type": "pipeline",
+      "filePath": ".github/workflows/release.yml",
+      "summary": "Test builds and releases (#165): oxiguitar-packages' reusable plugin-release.yml workflow runs build-oxp.sh on Linux (x86_64, ARM64), Windows (x86_64, ARM64) and macOS and makes a zip per target, a .deb and .rpm, a per-user Windows installer, a macOS .pkg and SHA256SUMS. On a pull request and on pushes to develop or main the files stay under the run for 14 days as ~dev test builds; on a pushed v* tag a DRAFT release holds all of it, and publishing the draft starts publish.yml.",
+      "tags": [
+        "release",
+        "packaging",
+        "cross-platform"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:Cargo.toml",
+      "name": "Cargo.toml",
+      "type": "config",
+      "filePath": "Cargo.toml",
+      "summary": "The crate, oxiguitar-clips-plugin: an ordinary library for tests, and clips.oxp when built with --features oxp --crate-type cdylib (build-oxp.sh). The SDK oxiguitar-plugin at OxiGuitar v0.29.0 (plugin interface 3.0); the files oxiguitar-export writes read through Symphonia (WAV, FLAC, MP3) and opus-pure (Opus, which Symphonia has no decoder for); rubato resamples a clip once off the audio thread; timestretch keeps the pitch at practice speeds; rfd is the plugin's own file dialog; pathdiff keeps a path relative to the score. unsafe is denied rather than forbidden — export_plugin! allows it on the two attributes it generates, and nowhere else.",
+      "tags": [
+        "cargo",
+        "dependencies",
+        "rust"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:manifest.json",
+      "name": "manifest.json",
+      "type": "config",
+      "filePath": "manifest.json",
+      "summary": "The plugin's manifest, interface 3.0: id oxiguitar.clips, name \"Audio clips\", draws true, one effect (clips, follows_score, order 10000 — after the instrument and the other effects, before the mixer row), one palette tool (clip, \"Audio Clip…\"), the UI file ui/clips.slint and its window view ClipWindow. It travels inside every .oxp file.",
+      "tags": [
+        "manifest",
+        "plugin",
+        "interface"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:build-oxp.sh",
+      "name": "build-oxp.sh",
+      "type": "file",
+      "filePath": "build-oxp.sh",
+      "summary": "Builds the plugin's release file for the system this runs on: dist/clips-VERSION-SYSTEM-ARCH.oxp, named the way OxiGuitar's plugins are. On macOS it builds both processors and joins them into one universal file; on Windows it runs from Git Bash. .github/workflows/release.yml runs it on each system.",
+      "tags": [
+        "build",
+        "packaging",
+        "shell"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:build-oxp.sh:pack",
+      "name": "pack",
+      "type": "function",
+      "filePath": "build-oxp.sh",
+      "summary": "The .oxp file (mateusrdp/oxiguitar#347): an uncompressed tar archive holding manifest.json first, the library second as plugin.so, plugin.dll or plugin.dylib, then the ui and assets folders beside the manifest, if there are any. COPYFILE_DISABLE keeps macOS's tar from adding ._ files.",
+      "tags": [
+        "packaging",
+        "tar",
+        "oxp"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:build-oxp.sh:build",
+      "name": "build",
+      "type": "function",
+      "filePath": "build-oxp.sh",
+      "summary": "The release build itself: cargo rustc --locked --release --features oxp --crate-type cdylib, for one target or as called.",
+      "tags": [
+        "build",
+        "cargo"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:clippy.toml",
+      "name": "clippy.toml",
+      "type": "config",
+      "filePath": "clippy.toml",
+      "summary": "Clippy's policy: the minimum supported Rust version (1.99, the one rustup gives), and unwrap, expect, panic and indexing allowed in tests only — the library itself keeps them out.",
+      "tags": [
+        "clippy",
+        "lint",
+        "policy"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:deny.toml",
+      "name": "deny.toml",
+      "type": "config",
+      "filePath": "deny.toml",
+      "summary": "cargo-deny's policy: which licences may appear (GPL-3.0-or-later for the plugin, the permissive ones for its dependencies), no known security advisories, and which sources a dependency may come from.",
+      "tags": [
+        "cargo-deny",
+        "licence",
+        "policy"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:rustfmt.toml",
+      "name": "rustfmt.toml",
+      "type": "config",
+      "filePath": "rustfmt.toml",
+      "summary": "rustfmt's style for the whole repository, so every machine formats the same.",
+      "tags": [
+        "rustfmt",
+        "style"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:README.md",
+      "name": "README.md",
+      "type": "document",
+      "filePath": "README.md",
+      "summary": "What the plugin is and how to use it: audio files played along with the score — a clip on a rest, played from that beat for as long as it lasts, for an intro, a sample, a backing part or a placeholder. The Clip tool in the palette's Plugins section, the system's file dialog (WAV, FLAC, MP3, Opus — what the audio export plugin writes), the path kept relative to the score or absolute, the offset to line a recording up without editing it, and the page: a speaker, the file's name and a line to where the clip ends.",
+      "tags": [
+        "readme",
+        "usage"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:CHANGELOG.md",
+      "name": "CHANGELOG.md",
+      "type": "document",
+      "filePath": "CHANGELOG.md",
+      "summary": "Every version's changes, Keep a Changelog format: the unreleased security fixes (serde_json 1.0.157, RUSTSEC-2026-0649 and -0650), 0.5.3 and the versions before it — what each added, changed or fixed.",
+      "tags": [
+        "changelog",
+        "releases"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:CLAUDE.md",
+      "name": "CLAUDE.md",
+      "type": "document",
+      "filePath": "CLAUDE.md",
+      "summary": "The standing rules for agent sessions in this repository: read the prompt, work on a branch off develop, follow the project's directives, run the tests, and never run the app — the maintainer builds and runs it.",
+      "tags": [
+        "agents",
+        "rules"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:CONTRIBUTING.md",
+      "name": "CONTRIBUTING.md",
+      "type": "document",
+      "filePath": "CONTRIBUTING.md",
+      "summary": "How to work on the plugin: the development process every OxiGuitar repository follows — branches off develop, signed-off commits, tests and the Features page in the same change, the changelog — and the Developer Certificate of Origin every commit carries.",
+      "tags": [
+        "contributing",
+        "process",
+        "dco"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/manual/src/README.md",
+      "name": "README.md",
+      "type": "document",
+      "filePath": "docs/manual/src/README.md",
+      "summary": "The manual's front page: a score playing recorded audio along with its notes — a clip on a rest, played from that beat for as long as it lasts, in time with the song. For a spoken intro, a sample, a backing part you have as a recording, or a stand-in for a part not written yet. Not a multitrack recorder: no recording into OxiGuitar, no editing the audio. Added with the Clip tool in the palette's Plugins section.",
+      "tags": [
+        "manual",
+        "overview"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/manual/src/SUMMARY.md",
+      "name": "SUMMARY.md",
+      "type": "document",
+      "filePath": "docs/manual/src/SUMMARY.md",
+      "summary": "The manual's table of contents: the front page and its chapters — how to use it, architecture and strategy, requirements and assumptions, installing, features and their tests, testing, credits.",
+      "tags": [
+        "manual",
+        "navigation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/manual/src/use-cases.md",
+      "name": "use-cases.md",
+      "type": "document",
+      "filePath": "docs/manual/src/use-cases.md",
+      "summary": "How to use the plugin, step by step: put the caret on a rest in the track the clip should play through (a clip plays through its track's volume, pan, mute and solo), click Clip in the palette's Plugins section, choose the file; change or remove a clip by clicking it; the path kept relative to the score or absolute; the offset to start it later or earlier than its rest.",
+      "tags": [
+        "manual",
+        "usage"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/manual/src/how-it-works.md",
+      "name": "how-it-works.md",
+      "type": "document",
+      "filePath": "docs/manual/src/how-it-works.md",
+      "summary": "The architecture: the plugin does two jobs through OxiGuitar's plugin interface — it draws on the page (the speaker, the file's name and the line to where the clip ends, following the score's tempo changes and stopping at a jump in the playing order), and it plays as an effect that follows the score (OxiGuitar tells it which beats the track plays, from wherever playing starts and through loops, and the plugin mixes in each clip from its beat).",
+      "tags": [
+        "manual",
+        "architecture"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/manual/src/requirements.md",
+      "name": "requirements.md",
+      "type": "document",
+      "filePath": "docs/manual/src/requirements.md",
+      "summary": "What the plugin needs: OxiGuitar 0.25 or later (plugin interface 3.0), a track with an instrument since the clip is heard through its track (the MIDI plugin plays every track), and Windows, macOS or Linux. And the assumptions it makes: the clip's file stays where it is, the score knows nothing of the audio.",
+      "tags": [
+        "manual",
+        "requirements"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/manual/src/install.md",
+      "name": "install.md",
+      "type": "document",
+      "filePath": "docs/manual/src/install.md",
+      "summary": "How to install the plugin: you need OxiGuitar first. From a release, each release has a zip for each system (Linux, Windows and macOS; Linux and Windows for x86_64 and ARM64), a .deb, .rpm and Flatpak for Linux, a per-user Windows setup, a macOS .pkg, and SHA256SUMS to check the downloads against; the plugin file goes into OxiGuitar's plugins folder.",
+      "tags": [
+        "manual",
+        "install"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/manual/src/features.md",
+      "name": "features.md",
+      "type": "document",
+      "filePath": "docs/manual/src/features.md",
+      "summary": "Everything the plugin does and the tests that check it, one row per feature, with the test names cargo test prints: a clip on a rest, the clip window, the offset, the drawing, the effect that follows the score, the time stretch at practice speeds. scripts/test-all.py fails when a feature here names no test, or names a test that doesn't exist, so a new feature gets its row and its tests in the same pull request.",
+      "tags": [
+        "manual",
+        "features",
+        "tests"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/manual/src/testing.md",
+      "name": "testing.md",
+      "type": "document",
+      "filePath": "docs/manual/src/testing.md",
+      "summary": "How to run every test of the repository with one command (python3 scripts/test-all.py), on your own machine and your own corpus; what each stage checks — the contract suite through OxiGuitar's own plugin host, the real-time checks, the Features page — and how to report a failure when something does.",
+      "tags": [
+        "manual",
+        "testing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/manual/src/credits.md",
+      "name": "credits.md",
+      "type": "document",
+      "filePath": "docs/manual/src/credits.md",
+      "summary": "The people and projects the plugin is built on: Symphonia (WAV, FLAC, MP3), opus-pure (the pure-Rust Opus codec), rubato (resampling), timestretch (the practice speed with the pitch kept), rfd (the file dialog) and pathdiff (relative paths), each with its authors, what it does here and its licence.",
+      "tags": [
+        "manual",
+        "credits",
+        "third-party"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/test-all.py",
+      "type": "file",
+      "name": "test-all.py",
+      "filePath": "scripts/test-all.py",
+      "summary": "Runs every test of the repository with one command, on your own corpus: cargo test over the whole workspace with a progress bar, the plugin against the newest release of OxiGuitar (fetched into a shared cache, built, checked with oxiguitar-plugin-test, and corpus files converted through oxiguitar-cli), the extra stages tests/suite.json names, and a check that every feature on the manual's Features page has a test. Writes summary.md, test-all.log and corpus-*.json to target/test-all/<time>/; exit 0 passed, 1 failed, 2 could not start. The same file in every OxiGuitar repository.",
+      "tags": [
+        "testing",
+        "python",
+        "ci",
+        "corpus"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Python 3.8+, standard library only; long-running commands are streamed line by line into the log while a progress bar redraws on the terminal."
+    },
+    {
+      "id": "file:scripts/apt-install.sh",
+      "type": "file",
+      "name": "apt-install.sh",
+      "filePath": "scripts/apt-install.sh",
+      "summary": "Installs packages on a GitHub Actions Ubuntu runner without letting a bad mirror fail the job: apt is never stopped for being slow, only for being stuck — its download folders are watched and it is stopped and retried when they stop growing, each retry moves the used mirror to the back of the list, and what a try downloaded stays in apt's cache. The same file in every OxiGuitar repository.",
+      "tags": [
+        "ci",
+        "shell",
+        "apt",
+        "infrastructure"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.github/pull_request_template.md",
+      "name": "pull_request_template.md",
+      "type": "document",
+      "filePath": ".github/pull_request_template.md",
+      "summary": "The pull request template: What changed (one or two sentences, linking the issue or roadmap item, e.g. FMT-6, M0), How to try it (commands or steps a tester can follow), and a checklist — tests added or updated; docs, CHANGELOG.md and ROADMAP.md updated where relevant; CREDITS.md updated for anything ported or newly depended on; no test-corpus files added, no network use outside user-started downloads.",
+      "tags": [
+        "documentation",
+        "pull-request",
+        "template"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:scripts/test-all.py:Cargo",
+      "type": "class",
+      "name": "Cargo",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        312,
+        469
+      ],
+      "summary": "Drives cargo for the Rust half of the run: builds every test binary with cargo test --no-run (learning which package and target each one is from the JSON compiler-artifact messages), lists the tests that would run and the ignored ones, then runs them with --no-fail-fast, parsing results, failure output and crashes as they stream.",
+      "tags": [
+        "cargo",
+        "testing",
+        "rust"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:scripts/test-all.py:Out",
+      "type": "class",
+      "name": "Out",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        69,
+        136
+      ],
+      "summary": "The terminal and the log file: every line goes to both, with colour and a redrawn progress bar on a real terminal (or a line every 30 s otherwise), a lock so streamed output from threads stays intact, and ANSI sequences turned on for Windows consoles.",
+      "tags": [
+        "output",
+        "logging",
+        "progress-bar"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/apt-install.sh:rotate_mirrors",
+      "type": "function",
+      "name": "rotate_mirrors",
+      "filePath": "scripts/apt-install.sh",
+      "lineRange": [
+        95,
+        124
+      ],
+      "summary": "Moves the mirror with the best priority to the back of /etc/apt/apt-mirrors.txt and renumbers the list, so the next try fetches from a different mirror; mirrors without a priority count as last, as apt does.",
+      "tags": [
+        "apt",
+        "mirrors",
+        "ci"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/apt-install.sh:watched_apt",
+      "type": "function",
+      "name": "watched_apt",
+      "filePath": "scripts/apt-install.sh",
+      "lineRange": [
+        66,
+        91
+      ],
+      "summary": "Runs apt-get in the background while watching the bytes in its download folders: returns apt's status when it finishes, or 124 after killing it when nothing has downloaded for STALL seconds (default 120).",
+      "tags": [
+        "apt",
+        "watchdog",
+        "ci"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:build_plugin_files",
+      "type": "function",
+      "name": "build_plugin_files",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        773,
+        799
+      ],
+      "summary": "Builds this repository's plugins as .oxp files for this system (or the bare library for an older core that reads it), packing each with pack_plugin.",
+      "tags": [
+        "build",
+        "plugin",
+        "oxp"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:cache_dir",
+      "type": "function",
+      "name": "cache_dir",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        686,
+        697
+      ],
+      "summary": "Where fetched releases of the core are kept between runs, shared by every OxiGuitar repository on the machine (~/.cache/oxiguitar-test-all, the macOS and Windows cache folders, or OXIGUITAR_TEST_CACHE).",
+      "tags": [
+        "cache",
+        "platform",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:cargo_with_progress",
+      "type": "function",
+      "name": "cargo_with_progress",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        668,
+        683
+      ],
+      "summary": "Runs a cargo command with --message-format=json-render-diagnostics, counting compiler-artifact messages to drive a progress bar.",
+      "tags": [
+        "cargo",
+        "progress-bar",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:check_features",
+      "type": "function",
+      "name": "check_features",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        589,
+        619
+      ],
+      "summary": "Checks every feature on the Features page names at least one test and every test it names exists; tokens may be system-qualified (linux:...) or name a stage:, and tests for other systems are listed separately, not as problems.",
+      "tags": [
+        "features",
+        "validation",
+        "testing"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:corpus_through_core",
+      "type": "function",
+      "name": "corpus_through_core",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        880,
+        971
+      ],
+      "summary": "The big corpus stage: every corpus file through the newest core's oxiguitar-cli in a scratch OXIGUITAR_HOME — detected, read with info, then converted to each of our formats and read back twice more, the third trip changing nothing the second wrote; writes corpus-through-core.json with a failure per file (size, SHA-256, last error lines).",
+      "tags": [
+        "corpus",
+        "conversion",
+        "testing",
+        "cli"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:scripts/test-all.py:describe_corpus",
+      "type": "function",
+      "name": "describe_corpus",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        262,
+        280
+      ],
+      "summary": "Walks the corpus folder recursively and logs every file's path, size and SHA-256 (skipping hashes above 64 MB), returning totals by extension for the summary.",
+      "tags": [
+        "corpus",
+        "hashing",
+        "reporting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:env_info",
+      "type": "function",
+      "name": "env_info",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        977,
+        1013
+      ],
+      "summary": "The environment block of the summary: runner version, repository, date, system, python, rustc, cargo, git commit, branch and dirty state, options, set OXIGUITAR_* variables, and corpus totals.",
+      "tags": [
+        "reporting",
+        "environment",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:fetch_readers",
+      "type": "function",
+      "name": "fetch_readers",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        863,
+        877
+      ],
+      "summary": "Downloads the newest releases of other format plugins through the core release's own scripts/released-plugins.sh, so files of their formats can be written in ours.",
+      "tags": [
+        "readers",
+        "download",
+        "corpus"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:info_text",
+      "type": "function",
+      "name": "info_text",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        830,
+        848
+      ],
+      "summary": "oxiguitar-cli info --bars on a score file: the score's structure bar by bar, with the file's own name replaced by FILE and the import log left out, so two readings of the same file compare equal.",
+      "tags": [
+        "cli",
+        "comparison",
+        "corpus"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:latest_core_tag",
+      "type": "function",
+      "name": "latest_core_tag",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        629,
+        651
+      ],
+      "summary": "The tag of the newest published release of OxiGuitar (pre-releases count, until v1.0): GitHub's releases API first, falling back to git ls-remote when the API does not answer.",
+      "tags": [
+        "github",
+        "releases",
+        "network"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        1159,
+        1385
+      ],
+      "summary": "The entry point: parses options, loads suite.json, sets up the corpus and environment, skips everything for a plugin of another system, then runs the setup steps, the cargo build, list and run, the plugin stages (core, plugin files, contract, corpus through the core), suite.json's extra stages, the features-page check, and writes the summary; returns 0 passed, 1 failed, 2 could not start.",
+      "tags": [
+        "entry-point",
+        "orchestration",
+        "testing"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:scripts/test-all.py:pack_plugin",
+      "type": "function",
+      "name": "pack_plugin",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        749,
+        770
+      ],
+      "summary": "Writes a plugin .oxp file: an uncompressed ustar tar of the manifest as manifest.json, the built library as plugin.so, plugin.dll or plugin.dylib, then the ui and assets folders in name order — the file format OxiGuitar 0.23 and later read.",
+      "tags": [
+        "packaging",
+        "tar",
+        "oxp"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:parse_features",
+      "type": "function",
+      "name": "parse_features",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        558,
+        579
+      ],
+      "summary": "Reads the manual's Features page tables into (feature, [test ids]) rows, taking the test names from the Tests column's backticked tokens.",
+      "tags": [
+        "features",
+        "parsing",
+        "documentation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:plugin_names",
+      "type": "function",
+      "name": "plugin_names",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        851,
+        860
+      ],
+      "summary": "The names this repository's plugin manifests give (what oxiguitar-cli detect prints), read from each manifest.",
+      "tags": [
+        "plugin",
+        "manifest",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:prepare_core",
+      "type": "function",
+      "name": "prepare_core",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        700,
+        735
+      ],
+      "summary": "A checkout of the core — the newest release into the shared cache, or the --core DIR the user gives — with oxiguitar-cli and oxiguitar-plugin-test built; returns None with a note when it cannot be had (no network, or the core does not build here).",
+      "tags": [
+        "core",
+        "build",
+        "cache"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:run_capture",
+      "type": "function",
+      "name": "run_capture",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        151,
+        164
+      ],
+      "summary": "Runs a short command and returns (exit status, output), never raising: 127 when the program is not found, 124 on timeout, 126 on other OS errors. Resolves the program along PATH first, so Windows does not pick up System32's bash before Git's.",
+      "tags": [
+        "subprocess",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:run_contract",
+      "type": "function",
+      "name": "run_contract",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        802,
+        827
+      ],
+      "summary": "Runs the newest core's oxiguitar-plugin-test checker on each built plugin file, with the plugins they need beside them (--with), collecting FAIL lines; skipped when the checker cannot load them.",
+      "tags": [
+        "contract",
+        "testing",
+        "plugin"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:run_setup",
+      "type": "function",
+      "name": "run_setup",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        523,
+        549
+      ],
+      "summary": "Runs a setup step from suite.json before the build: fetches or builds something the tests need, and with env_from_stdout turns the step's last printed line into an environment variable for everything after it.",
+      "tags": [
+        "testing",
+        "setup",
+        "suite"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:run_stage",
+      "type": "function",
+      "name": "run_stage",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        475,
+        520
+      ],
+      "summary": "Runs one command from suite.json's stages: skipped when it is for another system, needs a missing tool, or its ready check fails; an advisory stage (a speed budget) that fails is reported but does not fail the run.",
+      "tags": [
+        "testing",
+        "stages",
+        "suite"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:stream",
+      "type": "function",
+      "name": "stream",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        167,
+        183
+      ],
+      "summary": "Runs a long command, sending every output line to the log and to a callback as it arrives, and returns its exit status (127 when the program is missing).",
+      "tags": [
+        "subprocess",
+        "streaming",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:tail",
+      "type": "function",
+      "name": "tail",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        1027,
+        1044
+      ],
+      "summary": "The lines worth reading of a failure: backtraces left out (they are in the log), head and tail kept when there are too many.",
+      "tags": [
+        "reporting",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:this_os",
+      "type": "function",
+      "name": "this_os",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        209,
+        218
+      ],
+      "summary": "The OS the tests are built for and run on — linux, macos or windows — read from the Rust host triple, falling back to platform.system().",
+      "tags": [
+        "platform",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:write_summary",
+      "type": "function",
+      "name": "write_summary",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        1047,
+        1153
+      ],
+      "summary": "Writes target/test-all/<time>/summary.md: the result line, environment table, stage table, failure details, contract failures, per-corpus-test tables with failing files and their hashes, the features-page check, and the 'Reporting a problem' steps; returns whether everything passed.",
+      "tags": [
+        "reporting",
+        "summary",
+        "documentation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:docs/manual/book.toml",
+      "name": "book.toml",
+      "type": "config",
+      "filePath": "docs/manual/book.toml",
+      "summary": "The manual's mdBook configuration: the book's title (Audio clips plugin manual), where its source is, the repository it is edited from, and the theme; built and published to GitHub Pages by docs.yml.",
+      "tags": [
+        "config",
+        "mdbook",
+        "documentation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.github/dependabot.yml",
+      "name": "dependabot.yml",
+      "type": "config",
+      "filePath": ".github/dependabot.yml",
+      "summary": "Dependabot configuration: weekly update pull requests for the Rust crates and the workflows' actions, all targeting develop. OxiGuitar's crates come from a git tag of OxiGuitar's repository, moved by hand with each OxiGuitar release; Dependabot leaves those alone, as it cannot resolve a tag against the crates' own versions.",
+      "tags": [
+        "config",
+        "dependabot",
+        "ci"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/apt-install.sh:downloaded",
+      "name": "downloaded",
+      "type": "function",
+      "filePath": "scripts/apt-install.sh",
+      "summary": "Bytes in apt's download folders, partial files included — what watched_apt measures to tell whether apt is still downloading or has stalled.",
+      "tags": [
+        "shell",
+        "apt",
+        "helper"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/contract.rs",
+      "name": "contract.rs",
+      "type": "file",
+      "filePath": "tests/contract.rs",
+      "summary": "The contract suite: builds the crate as an .oxp file and checks it through OxiGuitar's own plugin host, as the app would load it, then runs its effect through the suite's real-time checks: nothing allocated and (on Linux) no system call made while it runs. cargo test runs it with the rest.",
+      "tags": [
+        "tests",
+        "contract",
+        "real-time"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/realtime.rs",
+      "name": "realtime.rs",
+      "type": "file",
+      "filePath": "tests/realtime.rs",
+      "summary": "The clips on the audio thread with clips to play, which the contract suite's real-time checks (a track without clips) don't reach: nothing is allocated while they play, at 100 % and away from it, through seeks, a change of speed and a stop. Not with the oxp feature, where the plugin file's own counting allocator is the program's.",
+      "tags": [
+        "tests",
+        "real-time",
+        "audio-thread"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:tests/suite.json",
+      "name": "suite.json",
+      "type": "config",
+      "filePath": "tests/suite.json",
+      "summary": "What scripts/test-all.py tests in this repository: the clips plugin, its package oxiguitar-clips-plugin and its library oxiguitar_clips_plugin. The runner reads it everywhere, the same file in every repository.",
+      "tags": [
+        "tests",
+        "config"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:ui/clips.slint",
+      "name": "clips.slint",
+      "type": "file",
+      "filePath": "ui/clips.slint",
+      "summary": "The Audio Clip window, in Slint (plugin interface 1.16): the file and its length, Choose File… and Remove Clip, the path-keeping combo, the offset field, the problem sentence, then OK and Cancel. The plugin sets every property (src/dialog.rs) and hears what the user does; a test checks the file compiles as OxiGuitar compiles it, with every property and callback the window uses.",
+      "tags": [
+        "slint",
+        "ui",
+        "window"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/clip.rs",
+      "target": "class:src/clip.rs:Clip",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/clip.rs",
+      "target": "class:src/clip.rs:Clip",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/clip.rs",
+      "target": "function:src/clip.rs:from_text",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/clip.rs",
+      "target": "function:src/clip.rs:from_text",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/clip.rs",
+      "target": "function:src/clip.rs:to_text",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/clip.rs",
+      "target": "function:src/clip.rs:to_text",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/clip.rs",
+      "target": "function:src/clip.rs:ends",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/clip.rs",
+      "target": "function:src/clip.rs:ends",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/clip.rs",
+      "target": "function:src/clip.rs:name",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/clip.rs",
+      "target": "function:src/clip.rs:name",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/clip.rs",
+      "target": "function:src/clip.rs:file",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/clip.rs",
+      "target": "function:src/clip.rs:file",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/clip.rs",
+      "target": "function:src/clip.rs:of",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/clip.rs",
+      "target": "function:src/clip.rs:of",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/dialog.rs",
+      "target": "class:src/dialog.rs:Shared",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/dialog.rs",
+      "target": "class:src/dialog.rs:Shared",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/dialog.rs",
+      "target": "class:src/dialog.rs:ClipTool",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/dialog.rs",
+      "target": "class:src/dialog.rs:ClipTool",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/dialog.rs",
+      "target": "class:src/dialog.rs:Dialog",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/dialog.rs",
+      "target": "class:src/dialog.rs:Dialog",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/dialog.rs",
+      "target": "function:src/dialog.rs:clip_of",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/dialog.rs",
+      "target": "function:src/dialog.rs:clip_of",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/dialog.rs",
+      "target": "function:src/dialog.rs:set_clip",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/dialog.rs",
+      "target": "function:src/dialog.rs:set_clip",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/dialog.rs",
+      "target": "function:src/dialog.rs:open",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/dialog.rs",
+      "target": "function:src/dialog.rs:open",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/dialog.rs",
+      "target": "function:src/dialog.rs:parse_offset",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/dialog.rs",
+      "target": "function:src/dialog.rs:parse_offset",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/dialog.rs",
+      "target": "function:src/dialog.rs:offset_text",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/dialog.rs",
+      "target": "function:src/dialog.rs:offset_text",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/dialog.rs",
+      "target": "function:src/dialog.rs:properties",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/dialog.rs",
+      "target": "function:src/dialog.rs:properties",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/dialog.rs",
+      "target": "function:src/dialog.rs:on",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/dialog.rs",
+      "target": "function:src/dialog.rs:on",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/dialog.rs",
+      "target": "function:src/dialog.rs:finish",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/dialog.rs",
+      "target": "function:src/dialog.rs:finish",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/draw.rs",
+      "target": "function:src/draw.rs:clip_at",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/draw.rs",
+      "target": "function:src/draw.rs:clip_at",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/draw.rs",
+      "target": "function:src/draw.rs:draw",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/draw.rs",
+      "target": "function:src/draw.rs:draw",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/draw.rs",
+      "target": "function:src/draw.rs:crosses_a_jump",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/draw.rs",
+      "target": "function:src/draw.rs:crosses_a_jump",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/decode.rs",
+      "target": "class:src/decode.rs:Audio",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/decode.rs",
+      "target": "class:src/decode.rs:Audio",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/decode.rs",
+      "target": "function:src/decode.rs:frames",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/decode.rs",
+      "target": "function:src/decode.rs:frames",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/decode.rs",
+      "target": "function:src/decode.rs:seconds",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/decode.rs",
+      "target": "function:src/decode.rs:seconds",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/decode.rs",
+      "target": "function:src/decode.rs:file",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/decode.rs",
+      "target": "function:src/decode.rs:file",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/decode.rs",
+      "target": "function:src/decode.rs:bytes",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/decode.rs",
+      "target": "function:src/decode.rs:bytes",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "class:src/lib.rs:ClipsPlugin",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "class:src/lib.rs:ClipsPlugin",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/sound.rs",
+      "target": "class:src/sound.rs:Segment",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/sound.rs",
+      "target": "class:src/sound.rs:Segment",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/sound.rs",
+      "target": "class:src/sound.rs:Clips",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/sound.rs",
+      "target": "class:src/sound.rs:Clips",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/sound.rs",
+      "target": "function:src/sound.rs:at_rate",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/sound.rs",
+      "target": "function:src/sound.rs:at_rate",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/sound.rs",
+      "target": "function:src/sound.rs:new",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/sound.rs",
+      "target": "function:src/sound.rs:new",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/sound.rs",
+      "target": "function:src/sound.rs:is_empty",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/sound.rs",
+      "target": "function:src/sound.rs:is_empty",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/sound.rs",
+      "target": "function:src/sound.rs:process_at",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/sound.rs",
+      "target": "function:src/sound.rs:process_at",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/README.md",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/use-cases.md",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/how-it-works.md",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/requirements.md",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/install.md",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/features.md",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/testing.md",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/credits.md",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/README.md",
+      "target": "document:docs/manual/src/use-cases.md",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:scripts/apt-install.sh",
+      "target": "function:scripts/apt-install.sh:rotate_mirrors",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/apt-install.sh",
+      "target": "function:scripts/apt-install.sh:watched_apt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "class:scripts/test-all.py:Cargo",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "class:scripts/test-all.py:Out",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:build_plugin_files",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:cache_dir",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:cargo_with_progress",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:check_features",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:corpus_through_core",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:describe_corpus",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:env_info",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:fetch_readers",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:info_text",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:latest_core_tag",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:pack_plugin",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:parse_features",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:plugin_names",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:prepare_core",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:run_capture",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:run_contract",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:run_setup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:run_stage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:stream",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:tail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:this_os",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:write_summary",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/apt-install.sh",
+      "target": "function:scripts/apt-install.sh:downloaded",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "file:scripts/apt-install.sh",
+      "type": "depends_on",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "file:scripts/test-all.py",
+      "type": "depends_on",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "pipeline:.github/workflows/docs.yml",
+      "target": "config:docs/manual/book.toml",
+      "type": "depends_on",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "pipeline:.github/workflows/release.yml",
+      "target": "file:build-oxp.sh",
+      "type": "depends_on",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "config:Cargo.toml",
+      "target": "file:src/lib.rs",
+      "type": "configures",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "config:clippy.toml",
+      "target": "file:src/lib.rs",
+      "type": "configures",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "config:rustfmt.toml",
+      "target": "file:src/lib.rs",
+      "type": "configures",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "config:deny.toml",
+      "target": "config:Cargo.toml",
+      "type": "configures",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "config:manifest.json",
+      "target": "file:src/lib.rs",
+      "type": "configures",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "config:manifest.json",
+      "target": "file:ui/clips.slint",
+      "type": "configures",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "config:.github/dependabot.yml",
+      "target": "config:Cargo.toml",
+      "type": "configures",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "config:tests/suite.json",
+      "target": "file:scripts/test-all.py",
+      "type": "configures",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:tests/contract.rs",
+      "type": "tested_by",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/sound.rs",
+      "target": "file:tests/realtime.rs",
+      "type": "tested_by",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/lib.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:CONTRIBUTING.md",
+      "target": "file:scripts/test-all.py",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "file:scripts/test-all.py",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:src/lib.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:src/clip.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:src/decode.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:src/dialog.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:src/draw.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:src/sound.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:ui/clips.slint",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:tests/contract.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:scripts/test-all.py",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:src/lib.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:src/draw.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:src/sound.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/testing.md",
+      "target": "file:scripts/test-all.py",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "config:Cargo.toml",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "document:README.md",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "document:docs/manual/src/features.md",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "file:scripts/test-all.py",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "pipeline:.github/workflows/ci.yml",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:CONTRIBUTING.md",
+      "target": "document:docs/manual/src/features.md",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:CONTRIBUTING.md",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "document:docs/manual/src/testing.md",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "document:docs/manual/src/features.md",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "document:docs/manual/src/testing.md",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/testing.md",
+      "target": "document:docs/manual/src/features.md",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:.github/pull_request_template.md",
+      "target": "document:CHANGELOG.md",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:build-oxp.sh",
+      "target": "function:build-oxp.sh:pack",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:build-oxp.sh",
+      "target": "function:build-oxp.sh:build",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/dialog.rs",
+      "target": "file:src/clip.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/draw.rs",
+      "target": "file:src/clip.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/clip.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/decode.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/dialog.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/draw.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/sound.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:plugin-interface",
+      "name": "Plugin Interface",
+      "description": "What OxiGuitar sees and what the user touches: the plugin itself (ClipsPlugin, loaded as clips.oxp), the palette's Audio Clip tool and the window it opens, the Slint window, and the manifest that declares the tool, the effect and the UI.",
+      "nodeIds": [
+        "file:src/lib.rs",
+        "file:src/dialog.rs",
+        "file:ui/clips.slint",
+        "config:manifest.json"
+      ]
+    },
+    {
+      "id": "layer:clip-and-drawing",
+      "name": "The Clip and Its Drawing",
+      "description": "What a rest keeps — the clip's JSON data on its beat, with its length and offset — and how the page shows it: the speaker, the file's name and the line to where the clip ends, across bars and systems, in the warning red when it can't play as it looks.",
+      "nodeIds": [
+        "file:src/clip.rs",
+        "file:src/draw.rs"
+      ]
+    },
+    {
+      "id": "layer:audio",
+      "name": "Audio",
+      "description": "Reading a clip's file and playing it: the formats oxiguitar-export writes decoded to stereo at the file's own rate, and the effect that follows the score — the clips as segments of one virtual sound, resampled once, time-stretched at practice speeds with the pitch kept, faded over starts, stops and jumps.",
+      "nodeIds": [
+        "file:src/decode.rs",
+        "file:src/sound.rs"
+      ]
+    },
+    {
+      "id": "layer:testing",
+      "name": "Testing",
+      "description": "How the plugin is checked: the contract suite, which builds clips.oxp and runs it through OxiGuitar's own plugin host, the real-time checks on the audio thread with clips to play, the suite description, and the one command that runs every test on your own corpus.",
+      "nodeIds": [
+        "file:tests/contract.rs",
+        "file:tests/realtime.rs",
+        "config:tests/suite.json",
+        "file:scripts/test-all.py"
+      ]
+    },
+    {
+      "id": "layer:build-and-packaging",
+      "name": "Build and Packaging",
+      "description": "How clips.oxp is made and the crate is governed: build-oxp.sh packs the release file for the system it runs on (a universal one on macOS), and Cargo.toml, clippy.toml, deny.toml and rustfmt.toml set the dependencies, lint, licence and format policy.",
+      "nodeIds": [
+        "file:build-oxp.sh",
+        "config:Cargo.toml",
+        "config:clippy.toml",
+        "config:deny.toml",
+        "config:rustfmt.toml"
+      ]
+    },
+    {
+      "id": "layer:ci-pipelines",
+      "name": "CI and Releases",
+      "description": "What guards and ships the repository: CI (format, lint, tests, licences, and the .oxp proven into a real OxiGuitar), the manual on GitHub Pages, the release workflow that builds every target and the publish workflow that tells the package repositories, plus Dependabot and the apt-install helper CI uses.",
+      "nodeIds": [
+        "pipeline:.github/workflows/ci.yml",
+        "pipeline:.github/workflows/docs.yml",
+        "pipeline:.github/workflows/publish.yml",
+        "pipeline:.github/workflows/release.yml",
+        "config:.github/dependabot.yml",
+        "file:scripts/apt-install.sh"
+      ]
+    },
+    {
+      "id": "layer:project-docs",
+      "name": "Project Documentation",
+      "description": "What the repository is and how to work with it: the README's usage, the changelog, the contributing guide and its Developer Certificate of Origin, the pull-request template, and the standing rules for agent sessions.",
+      "nodeIds": [
+        "document:README.md",
+        "document:CHANGELOG.md",
+        "document:CONTRIBUTING.md",
+        "document:CLAUDE.md",
+        "document:.github/pull_request_template.md"
+      ]
+    },
+    {
+      "id": "layer:user-manual",
+      "name": "User Manual",
+      "description": "The mdBook manual on GitHub Pages: how to use the plugin, its architecture, requirements, installation, its features and their tests, how to run the tests, and the credits for the work it is built on.",
+      "nodeIds": [
+        "config:docs/manual/book.toml",
+        "document:docs/manual/src/README.md",
+        "document:docs/manual/src/SUMMARY.md",
+        "document:docs/manual/src/use-cases.md",
+        "document:docs/manual/src/how-it-works.md",
+        "document:docs/manual/src/requirements.md",
+        "document:docs/manual/src/install.md",
+        "document:docs/manual/src/features.md",
+        "document:docs/manual/src/testing.md",
+        "document:docs/manual/src/credits.md"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "What the Plugin Is",
+      "description": "oxiguitar-clips puts recorded audio on the score: a clip on a rest plays from that beat for as long as it lasts, in time with the song — for an intro, a sample, a backing part you have as a recording, or a stand-in for a part not written yet. It is not a multitrack recorder: nothing is recorded into OxiGuitar and the audio is not edited.",
+      "nodeIds": [
+        "document:README.md",
+        "config:manifest.json"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "The Clip on the Rest",
+      "description": "A clip is the plugin's own data on its beat, a JSON object OxiGuitar saves beside the score in its .oxg file: the file's path — relative to the score's folder or absolute — its length, and its offset, how much later or earlier than its rest it starts. The length is kept with it, so the page can be engraved without opening the file.",
+      "nodeIds": [
+        "file:src/clip.rs"
+      ]
+    },
+    {
+      "order": 3,
+      "title": "The Clip Tool and Its Window",
+      "description": "The palette's Audio Clip tool, or a click on a clip on the page, opens the dialog for the rest at the caret: choose a file in the system's file dialog, keep its path relative to the score or absolute, set its offset, or remove it. OK writes the clip on the rest as one change the user can undo; Cancel forgets it.",
+      "nodeIds": [
+        "file:src/dialog.rs",
+        "file:ui/clips.slint"
+      ]
+    },
+    {
+      "order": 4,
+      "title": "The Clip on the Page",
+      "description": "At its rest, a small speaker and the file's name, then a line for as long as the clip lasts, drawn across beats, bars and systems to where the clip ends, with the score's tempo changes. What can't play as it looks — a clip running into the next one, or past a repeat or a D.C. — is laid in the warning red; both still play.",
+      "nodeIds": [
+        "file:src/draw.rs"
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Reading the File",
+      "description": "The clip's file is read in the formats oxiguitar-export writes: WAV, FLAC and MP3 through Symphonia, Opus through opus-pure. The format is told by the file's first bytes, never by its name alone; mono is doubled to both sides, and everything comes out stereo at the file's own rate.",
+      "nodeIds": [
+        "file:src/decode.rs"
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Playing Along with the Score",
+      "description": "The clips become an effect that follows the score: OxiGuitar tells the plugin which beats the track plays, from wherever playing starts and through loops, and each clip is mixed in from its beat — after the track's instrument, before its mixer row, so the track's volume, pan, mute and solo are the clip's too. At another practice speed the samples go through a time stretch that keeps their pitch; starting, stopping and jumping fade, so nothing clicks.",
+      "nodeIds": [
+        "file:src/sound.rs"
+      ]
+    },
+    {
+      "order": 7,
+      "title": "The Plugin's Face to OxiGuitar",
+      "description": "ClipsPlugin is what OxiGuitar loads as clips.oxp: it places the tool, shows the dialog, draws the clips and prepares the effect. OxiGuitar knows none of the plugin's data — it carries the clip on the beat and asks the plugin what to draw and what to play.",
+      "nodeIds": [
+        "file:src/lib.rs"
+      ]
+    },
+    {
+      "order": 8,
+      "title": "The Tests, and How to Run Them",
+      "description": "The contract suite builds clips.oxp and checks it through OxiGuitar's own plugin host, then runs the effect through real-time checks — nothing allocated and (on Linux) no system call while it runs, with clips to play, through seeks, a change of speed and a stop. One command runs every test on your own corpus.",
+      "nodeIds": [
+        "file:tests/contract.rs",
+        "file:tests/realtime.rs",
+        "file:scripts/test-all.py",
+        "config:tests/suite.json"
+      ]
+    },
+    {
+      "order": 9,
+      "title": "Building and Shipping",
+      "description": "build-oxp.sh packs the plugin's release file for the system it runs on — a universal one on macOS — and the release workflow runs it on Linux, Windows and macOS to make the zips, the .deb, .rpm, the Windows installer, the macOS .pkg and SHA256SUMS. CI checks format, lint, tests and licences, and proves the .oxp installs into a real OxiGuitar.",
+      "nodeIds": [
+        "file:build-oxp.sh",
+        "pipeline:.github/workflows/release.yml",
+        "pipeline:.github/workflows/ci.yml"
+      ]
+    },
+    {
+      "order": 10,
+      "title": "The Manual",
+      "description": "The manual on GitHub Pages walks through how to use the plugin, its architecture and strategy, its requirements and assumptions, installation, its features and the tests that check them, and the credits for the work it is built on.",
+      "nodeIds": [
+        "document:docs/manual/src/how-it-works.md",
+        "document:docs/manual/src/features.md"
+      ]
+    }
+  ]
+}
