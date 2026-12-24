@@ -4,6 +4,14 @@ All notable changes to the audio clips plugin. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-24
+
+The first public, stable release, made for OxiGuitar 1.0. The versions before it were for testers and aren't supported.
+
+### Changed
+
+- Built on OxiGuitar's v1.0.0 SDK.
+
 ## [0.5.4] - 2026-12-20
 
 ### Added
