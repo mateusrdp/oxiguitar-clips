@@ -43,8 +43,8 @@ pathdiff = "0.2.3"
 [dev-dependencies]
 # Test files in the formats oxiguitar-export writes, made with its own
 # encoders (src/decode.rs's tests).
-rusty_flac = "0.5.1"
-rusty_mp3 = "1.0.6"
+rusty_flac = "0.6.0"
+rusty_mp3 = "1.7.0"
 # The contract suite and the real-time checks (tests/contract.rs) run the
 # built .oxp file through OxiGuitar's own plugin host.
 oxiguitar-plugin-test = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v1.0.0" }
