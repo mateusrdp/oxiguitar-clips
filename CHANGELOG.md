@@ -8,6 +8,10 @@ All notable changes to the audio clips plugin. The format follows [Keep a Change
 
 - The README and the manual say how to install the plugin with Homebrew on macOS.
 
+### Changed
+
+- **Dependencies** of the tests: `rusty_flac` 0.6.0 and `rusty_mp3` 1.7.0, used exactly as published.
+
 ## [1.0.0] - 2026-12-24
 
 The first public, stable release, made for OxiGuitar 1.0. The versions before it were for testers and aren't supported.
