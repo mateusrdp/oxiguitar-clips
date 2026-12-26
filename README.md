@@ -48,6 +48,8 @@ Released builds come with OxiGuitar's packages and Flatpak repository
 the [manual's install page](https://mateusrdp.github.io/oxiguitar-clips/install.html).
 It needs OxiGuitar 1.0 or later.
 
+On macOS, Homebrew installs it too, from [our tap](https://github.com/mateusrdp/homebrew-oxiguitar): `brew install --cask oxiguitar-clips`.
+
 ## Building
 
 `./build-oxp.sh` builds `dist/clips-VERSION-SYSTEM-ARCH.oxp`; `cargo test`
